@@ -1,4 +1,7 @@
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from integrations.enip_bridge import build_prompt, build_result, validate_task
 
@@ -18,7 +21,12 @@ class EnipBridgeTests(unittest.TestCase):
             "data_policy": {"synthetic_values_allowed": True, "must_label_simulation": True},
         }
 
-    def test_runner_script_imports_from_repository_root(self):\n        script = Path(__file__).resolve().parents[1] / "scripts" / "run_enip_task.py"\n        result = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True)\n        self.assertEqual(result.returncode, 0, result.stderr)\n\n    def test_accepts_valid_task(self):
+    def test_runner_script_imports_from_repository_root(self):
+        script = Path(__file__).resolve().parents[1] / "scripts" / "run_enip_task.py"
+        result = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_accepts_valid_task(self):
         self.assertEqual(validate_task(self.valid_task()), [])
 
     def test_rejects_http_evidence(self):
