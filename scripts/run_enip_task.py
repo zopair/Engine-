@@ -34,6 +34,7 @@ def main() -> int:
     try:
         response = ProviderOrchestrator().complete(
             build_prompt(task),
+            max_tokens=int(os.getenv("ENGINE_MAX_TOKENS", "1000")),
             request_id=request_id,
         )
     except (ProviderError, ValueError) as exc:
