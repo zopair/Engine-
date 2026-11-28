@@ -50,7 +50,7 @@ class EnipBridgeTests(unittest.TestCase):
     def test_marks_unstructured_model_output_as_partial(self):
         result = build_result(self.valid_task(), "plain model response", "test-version", "2026-11-28T18:00:00Z")
         self.assertEqual(result["status"], "partial")
-        self.assertIn("structured JSON", result["limitations"][0])
+        self.assertIn("complete JSON", result["limitations"][0])
 
     def test_does_not_accept_model_invented_sources(self):
         task = self.valid_task()
