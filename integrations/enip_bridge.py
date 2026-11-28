@@ -166,14 +166,23 @@ def build_result(
                 status = "partial"
                 limitations.append(f"ENGINE {key} was not an array.")
 
+    research_was_supplied = research is not None
     research = research or {"sources": [], "fetched_count": 0, "limitations": []}
     research_sources = research.get("sources", []) if isinstance(research, dict) else []
-    evidence = [
-        {"label": item.get("title", "Source"), "url": item.get("url")}
-        for item in research_sources
-        if isinstance(item, dict) and isinstance(item.get("url"), str)
+    fetched_sources = [
+        item for item in research_sources
+        if isinstance(item, dict)
+        and item.get("status") == "fetched"
+        and isinstance(item.get("url"), str)
+        and isinstance(item.get("excerpt"), str)
+        and item["excerpt"].strip()
     ]
-    if not evidence:
+    if research_was_supplied:
+        evidence = [
+            {"label": item.get("title", "Source"), "url": item["url"]}
+            for item in fetched_sources
+        ]
+    else:
         evidence = [
             {"label": item["label"], "url": item["url"]}
             for item in task.get("evidence", [])
@@ -189,19 +198,33 @@ def build_result(
         }
         for item in research_sources if isinstance(item, dict) and isinstance(item.get("url"), str)
     ]
-    normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
     if not research_sources:
         supplied_sources = [
             {"title": item["label"], "url": item["url"], "source_type": "provided_reference", "status": "provided_unverified"}
             for item in task.get("evidence", [])
             if isinstance(item, dict) and isinstance(item.get("label"), str) and isinstance(item.get("url"), str)
         ]
-    if not research.get("fetched_count", 0):
+    fetched_count = len(fetched_sources) if research_was_supplied else int(research.get("fetched_count", 0) or 0)
+    if research_was_supplied and fetched_count == 0:
+        status = "partial"
+        parsed["summary"] = (
+            "Preliminary hypotheses only: no source page content was retrieved; "
+            "all supplied URLs remain unverified references."
+        )
+        limitations.append(
+            "No source page content was retrieved; supplied URLs are unverified references, "
+            "so findings are preliminary and cannot be treated as sourced evidence."
+        )
+    normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
+    if fetched_count == 0:
         for finding in normalized_findings:
             if finding.get("confidence") == "high":
                 finding["confidence"] = "medium"
-        limitations.append("No source page content was fetched; confidence is capped at medium and findings are preliminary.")
-    limitations.extend(research.get("limitations", []))
+        if not any("source page content" in item.lower() for item in limitations):
+            limitations.append("No source page content was fetched; confidence is capped at medium and findings are preliminary.")
+    research_limitations = research.get("limitations", [])
+    if isinstance(research_limitations, list):
+        limitations.extend(item for item in research_limitations if isinstance(item, str))
     assumptions = [item.strip() for item in parsed["assumptions"] if isinstance(item, str) and item.strip()]
     model_limitations = [item.strip() for item in parsed["limitations"] if isinstance(item, str) and item.strip()]
     return {

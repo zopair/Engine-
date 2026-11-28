@@ -63,6 +63,39 @@ class EnipBridgeTests(unittest.TestCase):
         self.assertNotIn("evidence_refs", result["findings"][0])
         self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
 
+
+    def test_marks_result_partial_and_removes_claimed_evidence_when_no_page_was_fetched(self):
+        task = self.valid_task()
+        response = '{"summary":"Assessment based on fetched official source text.","findings":[{"claim":"Preliminary hypothesis","evidence_refs":["https://www.tra.gov.eg/"],"confidence":"high"}],"assumptions":[],"limitations":[]}'
+        research = {
+            "sources": [{"title": "NTRA", "url": "https://www.tra.gov.eg/", "status": "provided_unverified", "source_type": "provided_reference"}],
+            "fetched_count": 0,
+            "limitations": ["Could not fetch NTRA."],
+        }
+        result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z", research=research)
+        self.assertEqual(result["status"], "partial")
+        self.assertIn("no source page content was retrieved", result["summary"].lower())
+        self.assertNotIn("evidence_refs", result["findings"][0])
+        self.assertEqual(result["findings"][0]["confidence"], "medium")
+        self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+
+    def test_only_fetched_sources_can_be_cited_as_finding_evidence(self):
+        task = self.valid_task()
+        fetched_url = "https://www.tra.gov.eg/reports/connectivity"
+        unverified_url = "https://itida.gov.eg/"
+        response = '{"summary":"Assessment","findings":[{"claim":"Preliminary assessment","evidence_refs":["https://www.tra.gov.eg/reports/connectivity","https://itida.gov.eg/"]}],"assumptions":[],"limitations":[]}'
+        research = {
+            "sources": [
+                {"title": "NTRA report", "url": fetched_url, "status": "fetched", "source_type": "provided_reference", "excerpt": "Relevant page text."},
+                {"title": "ITIDA", "url": unverified_url, "status": "provided_unverified", "source_type": "provided_reference"},
+            ],
+            "fetched_count": 1,
+            "limitations": [],
+        }
+        result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z", research=research)
+        self.assertEqual(result["findings"][0]["evidence_refs"], [fetched_url])
+        self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
+
     def test_marks_unstructured_model_output_as_partial(self):
         result = build_result(self.valid_task(), "plain model response", "test-version", "2026-11-28T18:00:00Z")
         self.assertEqual(result["status"], "partial")
