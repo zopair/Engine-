@@ -9,6 +9,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 from core.provider_orchestrator import ProviderOrchestrator, ProviderError
 from integrations.enip_bridge import build_prompt, build_result, validate_task
 
