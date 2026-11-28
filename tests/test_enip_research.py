@@ -49,6 +49,19 @@ class EnipResearchTests(unittest.TestCase):
         self.assertEqual(result["fetched_count"], 0)
         self.assertTrue(result["limitations"])
 
+    def test_failed_fetch_preserves_safe_network_reason_for_diagnosis(self):
+        from urllib.error import URLError
+
+        class DiagnosticResearch(FakeResearch):
+            def fetch_markdown(self, url, max_chars=20000):
+                raise URLError("TLS handshake was rejected")
+
+        result = collect_research(self.task(), research=DiagnosticResearch())
+        self.assertTrue(
+            any("TLS handshake was rejected" in item for item in result["limitations"]),
+            result["limitations"],
+        )
+
     def test_research_limits_are_hard_bounded(self):
         class ManyResearch(FakeResearch):
             def search(self, query, limit=5):
