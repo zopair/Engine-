@@ -1,0 +1,92 @@
+name: ENIP Task Runner
+
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      task_json:
+        description: Paste the complete ENIP v1 task JSON payload
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: enip-task-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  run-enip-task:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[ENIP]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ENGINE_MODEL_PATH: ~/.cache/engine/models/Qwen2.5-0.5B-Instruct-Q4_K_M.gguf
+      ENGINE_MODEL_RELEASE_URL: https://github.com/zopair/Engine-/releases/download/models-v1/qwen2.5-0.5b-instruct-q4_k_m.gguf
+      ENGINE_THREADS: "2"
+      ENGINE_MAX_CPU_THREADS: "2"
+      ENGINE_MAX_MEMORY_MB: "12288"
+      ENGINE_PUBLIC_PROVIDERS: ""
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Restore cached local GGUF model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/engine/models
+          key: engine-gguf-${{ runner.os }}-${{ hashFiles('models/*.sha256') }}
+          restore-keys: |
+            engine-gguf-${{ runner.os }}-
+
+      - name: Restore pinned CPU llama.cpp runtime
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/engine/llama.cpp
+          key: engine-llama-b12503-${{ runner.os }}
+
+      - name: Install pinned CPU llama.cpp runtime
+        run: python scripts/install_llama_runtime.py
+
+      - name: Provision checksum-verified local model
+        run: python scripts/provision_model.py
+
+      - name: Materialize task input
+        env:
+          ENIP_TASK_JSON: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.task_json }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import json
+
+          raw = os.environ["ENIP_TASK_JSON"]
+          payload = json.loads(raw)
+          if not isinstance(payload, dict) or payload.get("source_platform") != "ENIP":
+              raise SystemExit("Issue body must contain a valid ENIP task JSON object")
+          if not isinstance(payload, dict):
+              raise SystemExit("Task input must be a JSON object")
+          Path("/tmp/enip-task.json").write_text(
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Execute ENIP task
+        run: python scripts/run_enip_task.py --task-file /tmp/enip-task.json --output artifacts/enip-result.json
+
+      - name: Upload correlated result artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: enip-result-${{ github.run_id }}
+          path: artifacts/enip-result.json
+          if-no-files-found: error
+          retention-days: 14
