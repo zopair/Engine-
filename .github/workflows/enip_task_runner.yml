@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
   actions: write
 
 concurrency:
@@ -92,3 +92,28 @@ jobs:
           path: artifacts/enip-result.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish public ENIP result feed
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/enip-result-feed
+          cp artifacts/enip-result.json /tmp/enip-result-feed/result.json
+          TASK_ID="$(python -c 'import json; print(json.load(open("/tmp/enip-result-feed/result.json", encoding="utf-8"))["task_id"])')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code origin refs/heads/enip-results >/dev/null 2>&1; then
+            git fetch origin enip-results
+            git checkout -B enip-results origin/enip-results
+          else
+            git checkout --orphan enip-results
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+          mkdir -p results
+          cp /tmp/enip-result-feed/result.json "results/${TASK_ID}.json"
+          cp /tmp/enip-result-feed/result.json results/latest.json
+          printf '%s\n' "ENIP result feed — public, source excerpts limited by ENGINE policy." > README.md
+          git add README.md results/
+          git commit -m "publish ENIP result ${TASK_ID}"
+          git push origin HEAD:enip-results
