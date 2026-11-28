@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
+from urllib.error import URLError
 from urllib.parse import urlsplit
 
 from tools.web_research import WebResearch, normalize_url
@@ -9,6 +10,14 @@ from tools.web_research import WebResearch, normalize_url
 MAX_SEARCH_QUERIES = 2
 MAX_SOURCES = 4
 MAX_EXCERPT_CHARS = 2000
+
+
+def _safe_error_detail(exc: Exception) -> str:
+    """Expose a bounded transport reason without leaking request headers or credentials."""
+    reason = getattr(exc, "reason", None)
+    detail = str(reason if reason is not None else exc).strip()
+    detail = " ".join(detail.split())
+    return detail[:180] or type(exc).__name__
 
 
 def collect_research(task: dict[str, Any], research: Any | None = None) -> dict[str, Any]:
@@ -44,7 +53,10 @@ def collect_research(task: dict[str, Any], research: Any | None = None) -> dict[
             else:
                 limitations.append(f"No readable page content was retrieved from {normalized}.")
         except Exception as exc:  # Network and parser failures are non-fatal by design.
-            limitations.append(f"Could not fetch {normalized}: {type(exc).__name__}.")
+            detail = _safe_error_detail(exc)
+            limitations.append(
+                f"Could not fetch {normalized}: {type(exc).__name__}: {detail}."
+            )
         sources.append(item)
 
     for item in task.get("evidence", []):
@@ -63,7 +75,10 @@ def collect_research(task: dict[str, Any], research: Any | None = None) -> dict[
         try:
             results = client.search(query[:300], limit=MAX_SOURCES)
         except Exception as exc:
-            limitations.append(f"Search failed for query '{query[:100]}': {type(exc).__name__}.")
+            detail = _safe_error_detail(exc)
+            limitations.append(
+                f"Search failed for query '{query[:100]}': {type(exc).__name__}: {detail}."
+            )
             continue
         for result in results if isinstance(results, list) else []:
             if not isinstance(result, dict) or not isinstance(result.get("url"), str):
