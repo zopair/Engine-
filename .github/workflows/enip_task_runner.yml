@@ -29,6 +29,8 @@ jobs:
       ENGINE_THREADS: "2"
       ENGINE_MAX_CPU_THREADS: "2"
       ENGINE_MAX_MEMORY_MB: "12288"
+      ENGINE_MAX_TOKENS: "1000"
+      ENGINE_REQUEST_TIMEOUT: "90"
       ENGINE_PUBLIC_PROVIDERS: ""
     steps:
       - name: Checkout
