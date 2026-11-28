@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from core.provider_orchestrator import ProviderOrchestrator, ProviderError
 from integrations.enip_bridge import build_prompt, build_result, validate_task
+from integrations.enip_research import collect_research
 
 
 def main() -> int:
@@ -31,9 +32,10 @@ def main() -> int:
         return 2
 
     request_id = task["task_id"]
+    research = collect_research(task)
     try:
         response = ProviderOrchestrator().complete(
-            build_prompt(task),
+            build_prompt(task, research.get("sources", [])),
             max_tokens=int(os.getenv("ENGINE_MAX_TOKENS", "1000")),
             request_id=request_id,
         )
@@ -46,6 +48,7 @@ def main() -> int:
         response,
         engine_version=os.getenv("GITHUB_SHA", "local"),
         generated_at=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        research=research,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
