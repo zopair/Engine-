@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import ipaddress
+import json
 import re
 import socket
 import urllib.parse
@@ -87,14 +88,31 @@ class _SafeRedirectHandler(urllib.request.HTTPRedirectHandler):
 def _fetch(url: str, timeout: float = 12.0, limit: int = 2_000_000) -> str:
     current = normalize_url(url)
     _assert_public_host(current)
-    request = urllib.request.Request(current, headers={"User-Agent": "ENGINE-research/1.0", "Accept": "text/html"})
+    request = urllib.request.Request(
+        current,
+        headers={
+            "User-Agent": "ENGINE-Research/1.0 (+https://github.com/zopair/Engine-)",
+            "Accept": "text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.5",
+            "Accept-Language": "en,ar;q=0.8",
+            "Accept-Encoding": "identity",
+            "Connection": "close",
+        },
+    )
     opener = urllib.request.build_opener(_SafeRedirectHandler())
     with opener.open(request, timeout=min(max(timeout, 2), 20)) as response:
         final = normalize_url(response.geturl())
         _assert_public_host(final)
-        if "text/html" not in response.headers.get("Content-Type", ""):
-            raise ValueError("URL did not return HTML")
-        return response.read(limit + 1)[:limit].decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+        content_type = response.headers.get("Content-Type", "").lower()
+        raw = response.read(limit + 1)[:limit]
+        decoded = raw.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+        if "application/json" in content_type or content_type.endswith("+json"):
+            try:
+                return json.dumps(json.loads(decoded), ensure_ascii=False, indent=2)
+            except json.JSONDecodeError as exc:
+                raise ValueError("URL returned invalid JSON content") from exc
+        if "text/html" not in content_type and "application/xhtml+xml" not in content_type:
+            raise ValueError(f"URL returned unsupported content type: {content_type[:80] or 'unknown'}")
+        return decoded
 
 
 class _SearchResultsParser(HTMLParser):
