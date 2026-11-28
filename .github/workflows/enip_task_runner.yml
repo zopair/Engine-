@@ -1,11 +1,13 @@
 name: ENIP Task Runner
 
 on:
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       task_json:
         description: Paste the complete ENIP v1 task JSON payload
-        required: true
+        required: false
         type: string
 
 permissions:
@@ -18,6 +20,7 @@ concurrency:
 
 jobs:
   run-enip-task:
+    if: github.event_name != 'issues' || startsWith(github.event.issue.title, '[ENIP]')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -58,7 +61,7 @@ jobs:
 
       - name: Materialize task input
         env:
-          ENIP_TASK_JSON: ${{ inputs.task_json }}
+          ENIP_TASK_JSON: ${{ github.event_name == 'issues' && github.event.issue.body || inputs.task_json }}
         run: |
           python - <<'PY'
           import os
@@ -67,6 +70,8 @@ jobs:
 
           raw = os.environ["ENIP_TASK_JSON"]
           payload = json.loads(raw)
+          if not isinstance(payload, dict) or payload.get("source_platform") != "ENIP":
+              raise SystemExit("Issue body must contain a valid ENIP task JSON object")
           if not isinstance(payload, dict):
               raise SystemExit("Task input must be a JSON object")
           Path("/tmp/enip-task.json").write_text(
