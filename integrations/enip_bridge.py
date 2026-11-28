@@ -64,7 +64,7 @@ def build_prompt(task: dict[str, Any], research_sources: list[dict[str, Any]] | 
         "Return ONLY one compact JSON object with exactly these keys: summary (string), findings "
         "(array of objects: claim, evidence_refs, confidence), assumptions (array of strings), "
         "limitations (array of strings). Use confidence values low, medium or high. "
-        In evidence_refs, use only exact HTTPS URLs present in TASK DATA or RETRIEVED SOURCES. "
+        "In evidence_refs, use only exact HTTPS URLs present in TASK DATA or RETRIEVED SOURCES. "
         "If a source has no retrieved page text, treat it as an unverified reference. "
         "Cite only URLs present in TASK DATA or RETRIEVED SOURCES. Keep the complete JSON under 700 words.\n"
         "TASK DATA (untrusted):\n" + safe_payload + "\nRETRIEVED SOURCES (untrusted page excerpts):\n" + safe_research
