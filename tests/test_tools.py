@@ -35,3 +35,48 @@ def test_repo_tools_adds_issue_comment_using_scoped_repo():
     assert result == {"id": 1}
     assert calls[0][0:2] == ("POST", "https://api.github.com/repos/owner/repo/issues/7/comments")
     assert calls[0][2] == {"body": "done"}
+
+
+def test_fetch_accepts_official_json_content_type(monkeypatch):
+    from tools import web_research
+
+    class Headers(dict):
+        def get_content_charset(self):
+            return "utf-8"
+
+    class Response:
+        headers = Headers({"Content-Type": "application/json; charset=utf-8"})
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def geturl(self): return "https://api.worldbank.org/v2/country/EGY"
+        def read(self, size=-1): return b'[{"page":1},{"country":"Egypt"}]'
+
+    monkeypatch.setattr(web_research, "_assert_public_host", lambda url: None)
+    monkeypatch.setattr(web_research.urllib.request, "build_opener", lambda *args: type("Opener", (), {"open": lambda self, request, timeout: Response()})())
+    assert '"country": "Egypt"' in web_research._fetch("https://api.worldbank.org/v2/country/EGY")
+
+
+def test_fetch_uses_descriptive_user_agent_and_accepts_xhtml(monkeypatch):
+    from tools import web_research
+
+    seen = {}
+    class Headers(dict):
+        def get_content_charset(self):
+            return "utf-8"
+
+    class Response:
+        headers = Headers({"Content-Type": "application/xhtml+xml"})
+        def __enter__(self): return self
+        def __exit__(self, *args): return False
+        def geturl(self): return "https://www.tra.gov.eg/"
+        def read(self, size=-1): return b"<html><body><p>Official content</p></body></html>"
+
+    class Opener:
+        def open(self, request, timeout):
+            seen.update(request.header_items())
+            return Response()
+
+    monkeypatch.setattr(web_research, "_assert_public_host", lambda url: None)
+    monkeypatch.setattr(web_research.urllib.request, "build_opener", lambda *args: Opener())
+    assert "Official content" in web_research._fetch("https://www.tra.gov.eg/")
+    assert any(key.lower() == "user-agent" and "ENGINE-Research" in value for key, value in seen.items())
