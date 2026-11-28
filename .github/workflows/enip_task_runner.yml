@@ -70,7 +70,7 @@ jobs:
           if not isinstance(payload, dict):
               raise SystemExit("Task input must be a JSON object")
           Path("/tmp/enip-task.json").write_text(
-              json.dumps(payload, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
           PY
