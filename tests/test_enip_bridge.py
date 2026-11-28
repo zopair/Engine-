@@ -47,6 +47,22 @@ class EnipBridgeTests(unittest.TestCase):
         self.assertEqual(result["sources"][0]["url"], "https://www.tra.gov.eg/")
         self.assertEqual(result["task_id"], task["task_id"])
 
+
+    def test_normalizes_object_shaped_evidence_references(self):
+        task = self.valid_task()
+        response = '{"summary":"Assessment","findings":[{"claim":"Supported observation","evidence_refs":[{"url":"https://www.tra.gov.eg/"}]}],"assumptions":[],"limitations":[]}'
+        result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z")
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["findings"][0]["evidence_refs"], ["https://www.tra.gov.eg/"])
+
+    def test_omits_malformed_evidence_reference_objects_without_crashing(self):
+        task = self.valid_task()
+        response = '{"summary":"Assessment","findings":[{"claim":"Preliminary hypothesis","evidence_refs":[{"url":"https://unknown.example/"}]}],"assumptions":[],"limitations":[]}'
+        result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z")
+        self.assertEqual(result["status"], "completed")
+        self.assertNotIn("evidence_refs", result["findings"][0])
+        self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
+
     def test_marks_unstructured_model_output_as_partial(self):
         result = build_result(self.valid_task(), "plain model response", "test-version", "2026-11-28T18:00:00Z")
         self.assertEqual(result["status"], "partial")

@@ -112,7 +112,14 @@ def _normalize_findings(
         if isinstance(refs, list):
             accepted = []
             for ref in refs:
-                url = by_label.get(ref, ref)
+                if isinstance(ref, str):
+                    url = by_label.get(ref, ref)
+                elif isinstance(ref, dict):
+                    candidate = ref.get("url")
+                    label = ref.get("label")
+                    url = candidate if isinstance(candidate, str) else by_label.get(label) if isinstance(label, str) else None
+                else:
+                    url = None
                 if isinstance(url, str) and url in allowed_urls and url not in accepted:
                     accepted.append(url)
                 elif ref:
