@@ -75,9 +75,9 @@ class EnipBridgeTests(unittest.TestCase):
         result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z", research=research)
         self.assertEqual(result["status"], "partial")
         self.assertIn("no source page content was retrieved", result["summary"].lower())
-        self.assertNotIn("evidence_refs", result["findings"][0])
-        self.assertEqual(result["findings"][0]["confidence"], "medium")
+        self.assertEqual(result["findings"], [])
         self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+        self.assertTrue(any("No findings were retained" in item for item in result["limitations"]))
 
     def test_only_fetched_sources_can_be_cited_as_finding_evidence(self):
         task = self.valid_task()

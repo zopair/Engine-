@@ -215,13 +215,16 @@ def build_result(
             "No source page content was retrieved; supplied URLs are unverified references, "
             "so findings are preliminary and cannot be treated as sourced evidence."
         )
-    normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
-    if fetched_count == 0:
-        for finding in normalized_findings:
-            if finding.get("confidence") == "high":
-                finding["confidence"] = "medium"
-        if not any("source page content" in item.lower() for item in limitations):
-            limitations.append("No source page content was fetched; confidence is capped at medium and findings are preliminary.")
+    if research_was_supplied and fetched_count == 0:
+        normalized_findings = []
+        limitations.append(
+            "No findings were retained because no source page content was retrieved; "
+            "unsupported model claims are excluded."
+        )
+    else:
+        normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
+    if fetched_count == 0 and not any("source page content" in item.lower() for item in limitations):
+        limitations.append("No source page content was fetched; findings are preliminary.")
     research_limitations = research.get("limitations", [])
     if isinstance(research_limitations, list):
         limitations.extend(item for item in research_limitations if isinstance(item, str))
