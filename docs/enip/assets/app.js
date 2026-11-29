@@ -112,6 +112,51 @@
       update();
     }));
   }
+
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
+  function renderModules(query = "") {
+    const normalized = query.trim().toLocaleLowerCase("ar");
+    const modules = globalThis.ENIP_STRATEGY_DATA.modules.filter((item) =>
+      Object.values(item).filter((value) => typeof value === "string").join(" ").toLocaleLowerCase("ar").includes(normalized)
+    );
+    $("#module-list").innerHTML = modules.map((item) => {
+      const sections = [
+        ["الوضع الحالي", item.current_state],["الفرص", item.opportunities],
+        ["التوافق الاستراتيجي", item.national_alignment],["السياق الدولي", item.global_context],
+        ["المشروعات المقترحة", item.projects],["مسارات التمويل المقترحة", item.funding],
+        ["العائد الوطني", item.national_return],["مسار التنفيذ", item.implementation_path],
+        ["المخاطر والبدائل", item.risks_alternatives],["مؤشرات النجاح", item.success_metrics],
+        ["القرار المطلوب", item.decision_required]
+      ];
+      return '<details class="module-card"><summary><span class="module-number">' +
+        String(item.number).padStart(2,"0") + '</span><span><b>' + escapeHtml(item.name_ar) +
+        '</b><small>' + escapeHtml(item.executive_summary) + '</small></span><i>＋</i></summary>' +
+        '<div class="module-content"><p class="module-lead">' + escapeHtml(item.executive_summary) + '</p><div class="module-sections">' +
+        sections.map(([title,value]) => '<article><b>' + title + '</b><p>' + escapeHtml(value) + '</p></article>').join("") +
+        '</div><small class="muted">' + escapeHtml(item.data_note) + '</small></div></details>';
+    }).join("") || '<p class="muted">لا توجد محاور مطابقة.</p>';
+  }
+  function renderProjects(query = "") {
+    const normalized = query.trim().toLocaleLowerCase("ar");
+    const projects = globalThis.ENIP_PROJECT_DATA.projects.filter((item) =>
+      [item.name_ar,item.sector_ar,item.geographic_scope_ar,item.concept_ar].join(" ").toLocaleLowerCase("ar").includes(normalized)
+    );
+    $("#project-gates").innerHTML = '<b>بوابات الجاهزية قبل اعتماد أي مشروع</b><div>' +
+      globalThis.ENIP_PROJECT_DATA.required_gates.map((gate) => '<span>' + escapeHtml(gate.replaceAll("_"," ")) + '</span>').join("") + '</div>';
+    $("#project-list").innerHTML = projects.map((item,index) =>
+      '<article class="project-card"><div class="project-top"><span>' + String(index+1).padStart(2,"0") +
+      '</span><small>' + escapeHtml(item.sector_ar) + '</small></div><h3>' + escapeHtml(item.name_ar) +
+      '</h3><p>' + escapeHtml(item.concept_ar) + '</p><div><b>النطاق المكاني</b><p>' +
+      escapeHtml(item.geographic_scope_ar) + '</p></div><div><b>متطلبات الجاهزية</b><p>' +
+      escapeHtml(item.readiness_requirements_ar) + '</p></div><div><b>مؤشرات النجاح</b><p>' +
+      escapeHtml(item.success_metrics_ar) + '</p></div><div><b>مسارات تمويل افتراضية</b><div class="track-list">' +
+      item.financing_tracks_ar.map(track => '<span>' + escapeHtml(track) + '</span>').join("") +
+      '</div></div><small class="muted">' + escapeHtml(item.caveat_ar) + '</small></article>'
+    ).join("") || '<p class="muted">لا توجد مشروعات مطابقة.</p>';
+  }
+
   function update() {
     updateControls();
     renderKpis();
@@ -153,5 +198,9 @@
     URL.revokeObjectURL(url);
   });
   $("#print").addEventListener("click", () => window.print());
+  renderModules();
+  renderProjects();
+  $("#module-search").addEventListener("input", (event) => renderModules(event.target.value));
+  $("#project-search").addEventListener("input", (event) => renderProjects(event.target.value));
   update();
 })();
