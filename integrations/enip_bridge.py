@@ -232,7 +232,7 @@ def build_result(
         )
     else:
         normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
-        if research_was_supplied and len(normalized_findings) < len(parsed["findings"]):
+        if len(normalized_findings) < len(parsed["findings"]):
             status = "partial"
     if fetched_count == 0 and not any("source page content" in item.lower() for item in limitations):
         limitations.append("No source page content was fetched; findings are preliminary.")
