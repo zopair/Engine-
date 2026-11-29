@@ -9,6 +9,16 @@
 
 The design avoids permanent servers and paid inference by default. The local Qwen model is stored as a GitHub Release asset and provisioned with SHA-256 verification. External OpenAI-compatible providers are opt-in only and are not assumed to be free.
 
+## ENIP Interactive National Simulation
+
+The public ENIP showcase is a **simulation-only, client-side prototype** hosted at [ENIP Interactive Simulation](https://zopair.github.io/Engine-/enip/).
+
+- All displayed figures are synthetic estimates generated for scenario demonstration; they are not official statistics, measurements, or forecasts.
+- The browser does not fetch data from Egyptian authorities, international organizations, or third-party APIs.
+- Users can change scenario type, assumed investment and productivity rates, time horizon, sector, and governorate; indicators, charts, regional comparisons, and scenario sensitivity update locally.
+- The current prototype works without a backend, login, API key, or paid service. It is designed responsively for phones, tablets, laptops, and desktop screens.
+- Scenarios can be exported as JSON or printed for review.
+
 ## 1. Project Overview & Problem Statement
 
 Agent prototypes often lose context between runs, depend on permanent infrastructure, or allow model-generated changes to bypass engineering review. ENGINE explores a different operating model: use GitHub Actions as temporary execution workers, persist only bounded state, and keep all proposed code changes isolated until CI passes and a human reviews them.
