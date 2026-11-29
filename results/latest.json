@@ -1,42 +1,34 @@
 {
   "schema_version": "1.0",
-  "task_id": "enip-20261129-official01",
-  "engine_version": "c6f15eca9b6f54ab6c43d99be7092bd6ab487358",
-  "status": "completed",
-  "generated_at": "2026-11-29T00:01:38.830429Z",
-  "summary": "The task aims to analyze the content of official sources related to submarine cables, data centers, telecommunications regulation, and digital infrastructure in Egypt. The findings include the status of the ITIDA official strategic location page, NTRA official website, and World Bank official Egypt broadband indicator API. The task requires only the content from these sources, without any assumptions or limitations.",
-  "findings": [
-    {
-      "claim": "The ITIDA official strategic location page highlights the importance of submarine cables in Egypt's infrastructure.",
-      "confidence": "high"
-    },
-    {
-      "claim": "NTRA official website provides data on fixed broadband subscriptions in Egypt.",
-      "confidence": "high"
-    },
-    {
-      "claim": "World Bank official Egypt broadband indicator API shows the status of fixed broadband subscriptions in Egypt.",
-      "evidence_refs": [
-        "https://api.worldbank.org/v2/country/EGY/indicator/IT.NET.BBND.P2?format=json"
-      ],
-      "confidence": "high"
-    }
-  ],
+  "task_id": "enip-20261129-official02",
+  "engine_version": "9e05b2fc5459dce8917f159fd1e2813d9a334168",
+  "status": "partial",
+  "generated_at": "2026-11-29T00:09:23.144794Z",
+  "summary": "ENGINE did not return a complete, parseable structured response.",
+  "findings": [],
   "sources": [
     {
-      "title": "ITIDA official strategic location page",
-      "url": "https://www.itida.gov.eg/English/Programs/Location-Advantage/Pages/default.aspx",
+      "title": "Central Bank of Egypt official statistics",
+      "url": "https://www.cbe.org.eg/en/economic-research/statistics",
+      "source_type": "provided_reference",
+      "status": "fetched",
+      "excerpt": "Request Rejected\nThe requested URL was rejected. Please consult with your administrator.\n\nYour support ID is f072ba79-e675-4d82-b4cc-744dcde79db0\n\n[Go Back]"
+    },
+    {
+      "title": "MCIT official indicators",
+      "url": "https://mcit.gov.eg/en/Indicators",
       "source_type": "provided_reference",
       "status": "provided_unverified"
     },
     {
-      "title": "NTRA official website",
-      "url": "https://www.tra.gov.eg/",
+      "title": "CAPMAS official portal",
+      "url": "https://www.capmas.gov.eg/",
       "source_type": "provided_reference",
-      "status": "provided_unverified"
+      "status": "fetched",
+      "excerpt": "الجهاز المركزي للتعبئة العامة والإحصاء"
     },
     {
-      "title": "World Bank official Egypt broadband indicator API",
+      "title": "World Bank official Egypt fixed broadband indicator API",
       "url": "https://api.worldbank.org/v2/country/EGY/indicator/IT.NET.BBND.P2?format=json",
       "source_type": "provided_reference",
       "status": "fetched",
@@ -45,9 +37,7 @@
   ],
   "assumptions": [],
   "limitations": [
-    "Unrecognized evidence reference omitted from finding 1.",
-    "Unrecognized evidence reference omitted from finding 2.",
-    "Could not fetch https://www.itida.gov.eg/English/Programs/Location-Advantage/Pages/default.aspx: URLError: [Errno 104] Connection reset by peer.",
-    "Could not fetch https://www.tra.gov.eg/: URLError: [Errno 104] Connection reset by peer."
+    "ENGINE response was not valid complete JSON; manual review is required.",
+    "Could not fetch https://mcit.gov.eg/en/Indicators: URLError: [Errno 104] Connection reset by peer."
   ]
 }
