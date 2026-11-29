@@ -6,6 +6,9 @@
   const fmt = (value, digits = 1) => new Intl.NumberFormat("ar-EG", { maximumFractionDigits: digits }).format(value);
   const state = { ...data.defaults, sector: "all", region: data.regions[0].id };
   const scenarioNames = { conservative: "متحفظ", balanced: "متوازن", accelerated: "متسارع" };
+  $("#region").innerHTML = data.regions.map((region) =>
+    '<option value="' + region.id + '">' + region.name + '</option>'
+  ).join("");
   const allBase = () => {
     const items = state.sector === "all" ? data.sectors : data.sectors.filter((item) => item.id === state.sector);
     return ["activity", "employment", "exports", "services"].reduce((result, key) => {
