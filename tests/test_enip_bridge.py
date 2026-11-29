@@ -59,8 +59,8 @@ class EnipBridgeTests(unittest.TestCase):
         task = self.valid_task()
         response = '{"summary":"Assessment","findings":[{"claim":"Preliminary hypothesis","evidence_refs":[{"url":"https://unknown.example/"}]}],"assumptions":[],"limitations":[]}'
         result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z")
-        self.assertEqual(result["status"], "completed")
-        self.assertNotIn("evidence_refs", result["findings"][0])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["findings"], [])
         self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
 
 
@@ -95,6 +95,30 @@ class EnipBridgeTests(unittest.TestCase):
         result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z", research=research)
         self.assertEqual(result["findings"][0]["evidence_refs"], [fetched_url])
         self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
+
+    def test_omits_findings_without_citations_to_fetched_sources(self):
+        task = self.valid_task()
+        fetched_url = "https://api.worldbank.org/v2/country/EGY"
+        unverified_url = "https://www.tra.gov.eg/"
+        response = (
+            '{"summary":"Mixed evidence","findings":['
+            '{"claim":"Unsupported statement without a citation","evidence_refs":[]},'
+            '{"claim":"Unverified reference claim","evidence_refs":["https://www.tra.gov.eg/"]},'
+            '{"claim":"Supported API observation","evidence_refs":["https://api.worldbank.org/v2/country/EGY"]}'
+            '],"assumptions":[],"limitations":[]}'
+        )
+        research = {
+            "sources": [
+                {"title":"World Bank API","url":fetched_url,"status":"fetched","excerpt":"Official API excerpt."},
+                {"title":"NTRA","url":unverified_url,"status":"provided_unverified"},
+            ],
+            "fetched_count": 1,
+            "limitations": ["NTRA connection reset"],
+        }
+        result = build_result(task, response, "test-version", "2026-11-29T00:00:00Z", research=research)
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual([item["claim"] for item in result["findings"]], ["Supported API observation"])
+        self.assertTrue(any("no fetched source citation" in item.lower() for item in result["limitations"]))
 
     def test_marks_unstructured_model_output_as_partial(self):
         result = build_result(self.valid_task(), "plain model response", "test-version", "2026-11-28T18:00:00Z")
