@@ -65,7 +65,7 @@ class EnipResearchTests(unittest.TestCase):
     def test_rejects_access_denied_pages_as_unverified_sources(self):
         class BlockedResearch(FakeResearch):
             def fetch_markdown(self, url, max_chars=20000):
-                return "Request Rejected. The requested URL was rejected. Please consult with your administrator. Support ID: abc123."
+                return "Security gateway response: Request Rejected. The requested URL was rejected. Please consult with your administrator. Support ID: abc123. Contact your administrator for further access details."
 
         result = collect_research(self.task(), research=BlockedResearch())
         self.assertEqual(result["sources"][0]["status"], "provided_unverified")
