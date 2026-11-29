@@ -13,7 +13,7 @@
     <header class="topbar">
       <a class="brand" href="#home" aria-label="ENIP الرئيسية"><span class="brand-mark">E</span><span><b>ENIP</b><small>منصة المحاكاة الوطنية</small></span></a>
       <nav aria-label="التنقل الرئيسي">
-        <a href="#dashboard">المؤشرات</a><a href="#controls">الفرضيات</a><a href="#sectors">القطاعات</a><a href="#regions">المحافظات</a><a href="#method">المنهجية</a>
+        <a href="#dashboard">المؤشرات</a><a href="#controls">الفرضيات</a><a href="#sectors">القطاعات</a><a href="#regions">المحافظات</a><a href="#strategy">المحاور</a><a href="#projects">المشروعات</a><a href="#method">المنهجية</a>
       </nav>
       <div class="top-state"><i></i> محاكاة محلية</div>
     </header>
@@ -74,6 +74,21 @@
         <div id="scenario-comparison" class="comparison-grid"></div>
       </section>
 
+      <section class="section" id="strategy">
+        <div class="section-head"><div><span class="kicker">الإطار الوطني</span><h2>المحاور الاستراتيجية الستة عشر</h2></div><span class="sim-tag">مقترحات مستقلة غير معتمدة</span></div>
+        <p class="muted">مكتبة المحاور محفوظة من النسخة السابقة، دون ربط آلي بمصادر أو جهات رسمية. ابحث وافتح أي محور لقراءة عناصره.</p>
+        <input id="module-search" class="search-box" type="search" placeholder="ابحث باسم المحور أو الفرصة أو القطاع..." aria-label="ابحث في المحاور الاستراتيجية">
+        <div id="module-list" class="module-grid"></div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="section-head"><div><span class="kicker">من الفكرة إلى التنفيذ</span><h2>مصنع المشروعات — 20 تصوراً أولياً</h2></div><span class="sim-tag">مفاهيم قبل الجدوى</span></div>
+        <p class="muted">المشروعات مفاهيم افتراضية قابلة للتعديل. لا توجد ميزانيات أو عوائد أو دعوات تمويل حقيقية في هذه النسخة.</p>
+        <input id="project-search" class="search-box" type="search" placeholder="ابحث باسم المشروع أو القطاع أو النطاق المكاني..." aria-label="ابحث في المشروعات">
+        <div id="project-gates" class="gate-list"></div>
+        <div id="project-list" class="project-grid"></div>
+      </section>
+
       <section class="section" id="method">
         <div class="section-head"><div><span class="kicker">الشفافية وقابلية التفسير</span><h2>كيف تعمل المحاكاة؟</h2></div></div>
         <div class="method-grid">
@@ -89,6 +104,8 @@
   </div>
   <script src="assets/simulation-data.js"></script>
   <script src="assets/simulation-core.js"></script>
+  <script src="assets/strategy-data.js"></script>
+  <script src="assets/project-data.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
