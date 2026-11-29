@@ -62,6 +62,25 @@ class EnipResearchTests(unittest.TestCase):
             result["limitations"],
         )
 
+    def test_rejects_access_denied_pages_as_unverified_sources(self):
+        class BlockedResearch(FakeResearch):
+            def fetch_markdown(self, url, max_chars=20000):
+                return "Request Rejected. The requested URL was rejected. Please consult with your administrator. Support ID: abc123."
+
+        result = collect_research(self.task(), research=BlockedResearch())
+        self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+        self.assertEqual(result["sources"][0]["excerpt"], "")
+        self.assertTrue(any("blocked or insufficient" in item.lower() for item in result["limitations"]))
+
+    def test_rejects_title_only_pages_as_unverified_sources(self):
+        class TitleOnlyResearch(FakeResearch):
+            def fetch_markdown(self, url, max_chars=20000):
+                return "الجهاز المركزي للتعبئة العامة والإحصاء"
+
+        result = collect_research(self.task(), research=TitleOnlyResearch())
+        self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+        self.assertEqual(result["fetched_count"], 0)
+
     def test_research_limits_are_hard_bounded(self):
         class ManyResearch(FakeResearch):
             def search(self, query, limit=5):
