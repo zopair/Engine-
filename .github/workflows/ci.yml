@@ -62,6 +62,13 @@ jobs:
       - name: Run tests
         run: .venv-dev/bin/python -m pytest -q
 
+      - name: Verify ENIP browser simulation
+        run: |
+          node --check docs/enip/assets/simulation-core.js
+          node --check docs/enip/assets/simulation-data.js
+          node --check docs/enip/assets/app.js
+          node --test docs/enip/tests/*.test.cjs
+
       - name: Verify development license allowlist
         run: .venv-dev/bin/python scripts/check_licenses.py --scope dev
 

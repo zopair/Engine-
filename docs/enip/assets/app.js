@@ -1,330 +1,157 @@
-const state = { data: null, selectedSector: "all" };
-const $ = (selector) => document.querySelector(selector);
-const number = (value) => new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 1 }).format(value);
-
-async function loadData() {
-  const [indicators, sources] = await Promise.all([
-    fetch("data/demo-indicators.json").then((response) => {
-      if (!response.ok) throw new Error("تعذر تحميل مجموعة المؤشرات");
-      return response.json();
-    }),
-    fetch("data/sources.json").then((response) => {
-      if (!response.ok) throw new Error("تعذر تحميل سجل المصادر");
-      return response.json();
-    })
-  ]);
-  state.data = { indicators, sources };
-  render();
-  await Promise.all([loadOfficialData(), loadCapmasData(), loadGrantsAtlas(), loadProjectFactory()]);
-}
-
-async function loadGrantsAtlas() {
-  const status = $("#grants-status");
-  try {
-    const response = await fetch("data/funding/global-grants-atlas.json");
-    if (!response.ok) throw new Error("Grant catalog unavailable");
-    const catalog = await response.json();
-    renderGrantsAtlas(catalog);
-    status.textContent = catalog.opportunities.length + " فرص مسجلة · تحقق " + catalog.verified_on;
-  } catch {
-    status.textContent = "تعذر تحميل سجل المنح.";
-    $("#grant-grid").innerHTML = '<div class="panel">تعذر تحميل أطلس المنح. راجع ملف البيانات وسجل التحقق.</div>';
-  }
-}
-
-function renderGrantsAtlas(catalog) {
-  const items = catalog.opportunities;
-  const openCount = items.filter((item) => item.status === "open").length;
-  const recurringCount = items.filter((item) => item.status === "programme_open_calls_vary").length;
-  const closedCount = items.filter((item) => item.status === "cycle_closed" ||
-    item.status === "country_programme_no_current_call_verified").length;
-  $("#grants-disclaimer").textContent = catalog.disclaimer_ar;
-  $("#grants-summary").innerHTML = [
-    ["دعوات مفتوحة الآن", openCount],
-    ["برامج بدعوات متغيرة", recurringCount],
-    ["دورات مغلقة / بلا دعوة حالية", closedCount]
-  ].map((item) => '<div><strong>' + number(item[1]) + '</strong><span>' + item[0] + '</span></div>').join("");
-  const labels = {
-    open: "دعوة مفتوحة",
-    programme_open_calls_vary: "برنامج مستمر · الدعوات حسب الجدول",
-    cycle_closed: "دورة 2026 مغلقة",
-    country_programme_no_current_call_verified: "برنامج قطري · لا توجد دعوة مفتوحة مؤكدة"
+(() => {
+  "use strict";
+  const data = globalThis.ENIP_SIMULATION_DATA;
+  const sim = globalThis.ENIPSimulation;
+  const $ = (selector) => document.querySelector(selector);
+  const fmt = (value, digits = 1) => new Intl.NumberFormat("ar-EG", { maximumFractionDigits: digits }).format(value);
+  const state = { ...data.defaults, sector: "all", region: data.regions[0].id };
+  const scenarioNames = { conservative: "متحفظ", balanced: "متوازن", accelerated: "متسارع" };
+  $("#region").innerHTML = data.regions.map((region) =>
+    '<option value="' + region.id + '">' + region.name + '</option>'
+  ).join("");
+  const allBase = () => {
+    const items = state.sector === "all" ? data.sectors : data.sectors.filter((item) => item.id === state.sector);
+    return ["activity", "employment", "exports", "services"].reduce((result, key) => {
+      result[key] = items.reduce((sum, item) => sum + item[key], 0) / items.length;
+      return result;
+    }, {});
   };
-  $("#grant-grid").innerHTML = items.map((item) =>
-    '<article class="grant-card"><div class="grant-card-top"><span class="grant-status ' + item.status + '">' +
-    labels[item.status] + '</span><span class="grant-funder">' + item.funder + '</span></div>' +
-    '<h3>' + item.name_ar + '</h3><p class="grant-theme">' + item.themes_ar.join(" · ") + '</p>' +
-    '<div class="grant-facts"><div><small>قيمة التمويل</small><strong>' + item.amount + '</strong></div>' +
-    '<div><small>آخر موعد / حالة الدورة</small><strong>' + item.deadline + '</strong></div></div>' +
-    '<div class="grant-eligibility"><b>نفاذ الجهات المصرية</b><p>' + item.lead_eligibility_ar + '</p>' +
-    '<p class="grant-caveat">' + item.eligibility_caveat_ar + '</p></div>' +
-    '<div class="grant-next"><b>الخطوة الوطنية المقترحة</b><p>' + item.next_action_ar + '</p></div>' +
-    '<a href="' + item.source_url + '" target="_blank" rel="noopener noreferrer">المرجع الرسمي وشروط البرنامج ↗</a>' +
-    '<small class="grant-verified">آخر تحقق: ' + item.verified_on + ' · ' + item.source_type + '</small></article>'
-  ).join("");
-}
-
-async function loadProjectFactory() {
-  try {
-    const [projectResponse, grantResponse] = await Promise.all([
-      fetch("data/funding/grant-ready-projects.json"),
-      fetch("data/funding/global-grants-atlas.json")
-    ]);
-    if (!projectResponse.ok || !grantResponse.ok) throw new Error("Project factory data unavailable");
-    const [catalog, grants] = await Promise.all([projectResponse.json(), grantResponse.json()]);
-    renderProjectFactory(catalog, grants);
-    $("#projects-status").textContent = catalog.projects.length + " نموذج مشروع · " + catalog.verified_on;
-  } catch {
-    $("#projects-status").textContent = "تعذر تحميل محفظة المشروعات.";
-    $("#project-grid").innerHTML = '<div class="panel">تعذر تحميل محفظة المشروعات.</div>';
+  const assumptions = () => sim.normalizeAssumptions(state);
+  function updateControls() {
+    $("#scenario").value = state.scenario;
+    $("#investment").value = state.investmentRate;
+    $("#productivity").value = state.productivityGain;
+    $("#horizon").value = state.horizon;
+    $("#investment-value").textContent = fmt(state.investmentRate, 0) + "%";
+    $("#productivity-value").textContent = fmt(state.productivityGain, 0) + "%";
+    $("#horizon-value").textContent = fmt(state.horizon, 0) + " سنوات";
+    $("#sector").value = state.sector;
+    $("#region").value = state.region;
   }
-}
-
-function renderProjectFactory(catalog, grants) {
-  const grantNames = Object.fromEntries(grants.opportunities.map((item) => [item.id, item.name_ar]));
-  $("#projects-policy").textContent = catalog.policy_ar;
-  $("#project-gates").innerHTML = '<strong>بوابات التأهيل قبل التقديم</strong><div>' +
-    catalog.required_gates.map((gate) => '<span>' + ({
-      national_owner_and_mandate: "مالك المشروع والتفويض",
-      problem_and_baseline_evidence: "المشكلة وخط الأساس",
-      technical_feasibility: "الجدوى الفنية",
-      economic_and_financial_feasibility: "الجدوى الاقتصادية والمالية",
-      environmental_and_social_safeguards: "الضمانات البيئية والاجتماعية",
-      procurement_and_implementation_capacity: "التنفيذ والمشتريات",
-      grant_call_eligibility_and_partner_roles: "أهلية الدعوة والشركاء",
-      measurable_outcomes_and_monitoring: "الأثر والقياس"
-    }[gate] || gate) + '</span>').join("") + '</div>';
-  const renderProjects = (query = "") => {
-    const normalized = query.trim().toLocaleLowerCase("ar");
-    const filtered = catalog.projects.filter((item) =>
-      [item.name_ar, item.sector_ar, item.geographic_scope_ar, item.concept_ar]
-        .join(" ").toLocaleLowerCase("ar").includes(normalized)
-    );
-    $("#project-grid").innerHTML = filtered.map((item, index) =>
-      '<article class="project-card"><div class="project-card-top"><span class="project-number">' +
-      String(index + 1).padStart(2, "0") + '</span><span class="project-sector">' + item.sector_ar + '</span></div>' +
-      '<h3>' + item.name_ar + '</h3><p>' + item.concept_ar + '</p>' +
-      '<div class="project-scope"><b>النطاق المكاني المقترح</b><span>' + item.geographic_scope_ar + '</span></div>' +
-      '<div class="project-detail"><b>متطلبات الجاهزية</b><p>' + item.readiness_requirements_ar + '</p></div>' +
-      '<div class="project-detail"><b>مؤشرات النجاح المقترحة</b><p>' + item.success_metrics_ar + '</p></div>' +
-      '<div class="project-funding"><b>مسارات المنح المرشحة — غير مؤكدة</b><div>' +
-      item.grant_programme_ids.map((id) => '<span>' + (grantNames[id] || id) + '</span>').join("") + '</div></div>' +
-      '<small class="project-caveat">' + item.caveat_ar + '</small></article>'
-    ).join("") || '<div class="panel">لا توجد مشروعات تطابق البحث.</div>';
-  };
-  renderProjects();
-  $("#project-search").addEventListener("input", (event) => renderProjects(event.target.value));
-}
-
-function activeIndicators() {
-  return state.data.indicators.indicators.filter((item) =>
-    state.selectedSector === "all" || item.sector_id === state.selectedSector
-  );
-}
-
-function renderFilters() {
-  const filter = $("#sector-filter");
-  const sectors = state.data.indicators.sectors;
-  filter.innerHTML = '<option value="all">جميع القطاعات</option>' +
-    sectors.map((sector) => '<option value="' + sector.id + '">' + sector.name_ar + '</option>').join("");
-  filter.value = state.selectedSector;
-}
-
-function renderKpis() {
-  const items = activeIndicators();
-  const cards = items.slice(0, 4);
-  $("#kpi-grid").innerHTML = cards.map((item) =>
-    '<article class="kpi-card"><div class="kpi-top"><span>' + item.name_ar + '</span><span class="kpi-icon">' + item.icon + '</span></div>' +
-    '<div class="kpi-value">' + number(item.observations[item.observations.length - 1].value) + '</div>' +
-    '<div class="kpi-foot">' + item.unit_ar + ' · ' + item.period_label + '</div></article>'
-  ).join("") || '<div class="panel">لا توجد مؤشرات لهذا القطاع.</div>';
-}
-
-function renderTrend() {
-  const item = activeIndicators()[0];
-  if (!item) return;
-  $("#trend-title").textContent = item.name_ar;
-  $("#trend-unit").textContent = item.unit_ar;
-  const values = item.observations.map((point) => point.value);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const spread = max - min || 1;
-  const points = values.map((value, index) => ({
-    x: 18 + index * 91,
-    y: 166 - ((value - min) / spread) * 125
-  }));
-  const path = points.map((point, index) => (index ? "L" : "M") + point.x + " " + point.y).join(" ");
-  const area = path + " L " + points[points.length - 1].x + " 180 L " + points[0].x + " 180 Z";
-  const grid = [45, 90, 135, 180].map((y) => '<line x1="10" y1="' + y + '" x2="390" y2="' + y + '" stroke="#26374d" stroke-dasharray="3 5"/>').join("");
-  const dots = points.map((point) => '<circle cx="' + point.x + '" cy="' + point.y + '" r="4" fill="#d5ad61" stroke="#101a29" stroke-width="2"/>').join("");
-  $("#trend-chart").innerHTML = '<svg viewBox="0 0 400 190" preserveAspectRatio="none" aria-hidden="true">' + grid +
-    '<defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d5ad61" stop-opacity=".25"/><stop offset="1" stop-color="#d5ad61" stop-opacity="0"/></linearGradient></defs>' +
-    '<path d="' + area + '" fill="url(#trendFill)"/><path d="' + path + '" fill="none" stroke="#d5ad61" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' + dots + '</svg>';
-  $("#insight-text").textContent = item.description_ar + " القيم المعروضة اصطناعية ولا تمثل قياساً رسمياً.";
-}
-
-function renderSectors() {
-  $("#sector-grid").innerHTML = state.data.indicators.sectors.map((sector) =>
-    '<button class="sector-card ' + (state.selectedSector === sector.id ? "selected" : "") + '" data-sector="' + sector.id + '" type="button">' +
-    '<span class="sector-symbol">' + sector.icon + '</span><strong>' + sector.name_ar + '</strong><small>' + sector.description_ar + '</small></button>'
-  ).join("");
-  $("#sector-grid").querySelectorAll("[data-sector]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.selectedSector = button.dataset.sector;
-      render();
-    });
-  });
-}
-
-function renderRegions() {
-  $("#region-table").innerHTML = state.data.indicators.regions.map((region) =>
-    "<tr><td>" + region.label + "</td><td>" + number(region.service_index) + "</td><td>" + number(region.investment_index) +
-    "</td><td>" + number(region.completeness) + "%</td><td><span class='table-status'>عينة تجريبية</span></td></tr>"
-  ).join("");
-}
-
-async function loadOfficialData() {
-  const status = $("#official-data-status");
-  const table = $("#official-data-table");
-  try {
-    const response = await fetch("data/official/world-bank-egypt.json");
-    if (!response.ok) throw new Error("No published snapshot");
-    const dataset = await response.json();
-    const rows = dataset.indicators.map((item) => {
-      const latest = [...item.observations].reverse().find((point) => point.value !== null);
-      return "<tr><td>" + item.name_ar + "</td><td>" + (latest ? latest.year : "—") +
-        "</td><td>" + (latest ? number(latest.value) : "غير متاح") + "</td><td>" + item.unit_ar +
-        "</td><td><a href=\"" + item.source.api_url + "\" target=\"_blank\" rel=\"noopener noreferrer\">World Bank ↗</a></td></tr>";
-    }).join("");
-    table.innerHTML = rows || '<tr><td colspan="5">لا توجد مشاهدات منشورة لهذه المجموعة.</td></tr>';
-    status.textContent = "تاريخ الاستيراد: " + new Date(dataset.retrieved_at).toLocaleString("ar-EG") +
-      " · " + dataset.indicators.length + " مؤشرات · " + dataset.period.start_year + "–" + dataset.period.end_year;
-  } catch {
-    status.textContent = "لا توجد لقطة بيانات مستوردة حالياً. شغّل سير عمل التحديث اليدوي.";
-  }
-}
-
-async function loadCapmasData() {
-  const status = $("#capmas-data-status");
-  const table = $("#capmas-data-table");
-  const quality = $("#capmas-quality-note");
-  try {
-    const [response, analysisResponse] = await Promise.all([
-      fetch("data/official/capmas-economic-census-2022-2023.json"),
-      fetch("data/derived/capmas-analysis.json")
-    ]);
-    if (!response.ok || !analysisResponse.ok) throw new Error("CAPMAS data or analysis unavailable");
-    const [dataset, analysis] = await Promise.all([response.json(), analysisResponse.json()]);
-    renderCapmasAnalytics(analysis);
-    const reported = dataset.reported_national_totals;
-    const sorted = [...dataset.governorates].sort((a, b) => b.total_establishments - a.total_establishments);
-    const topFive = sorted.slice(0, 5).reduce((sum, row) => sum + row.total_establishments, 0);
-    const topFiveShare = topFive / reported.total_establishments * 100;
-    const summary = [
-      reported.total_establishments,
-      reported.private_establishments,
-      reported.public_establishments,
-      topFiveShare.toFixed(2) + "%",
-      reported.employees_end_of_year
+  function renderKpis() {
+    const result = sim.calculateScenario(allBase(), assumptions());
+    const cards = [
+      ["مؤشر النشاط الاقتصادي", result.activityIndex, "نقطة محاكاة", "↗"],
+      ["فرص العمل التقديرية", result.employment, "ألف فرصة افتراضية", "◉"],
+      ["مؤشر الصادرات", result.exportIndex, "نقطة محاكاة", "⇧"],
+      ["مؤشر الخدمات", result.serviceIndex, "نقطة محاكاة", "◇"]
     ];
-    $("#capmas-summary").innerHTML = [
-      ["إجمالي المنشآت المنشور", summary[0], "CAPMAS · 2022/2023", "▦"],
-      ["منشآت القطاع الخاص", summary[1], "وفق الجدول الرسمي", "◈"],
-      ["منشآت القطاع العام والأعمال العام", summary[2], "وفق الجدول الرسمي", "▤"],
-      ["حصة أكبر خمس محافظات", summary[3], "محسوبة من بيانات المحافظات", "↗"],
-      ["المشتغلون بنهاية العام", summary[4], "داخل المنشآت المشمولة بالتعداد", "◉"]
-    ].map((item) =>
-      '<article class="kpi-card"><div class="kpi-top"><span>' + item[0] + '</span><span class="kpi-icon">' + item[3] + '</span></div>' +
-      '<div class="kpi-value">' + (typeof item[1] === "number" ? number(item[1]) : item[1]) + '</div><div class="kpi-foot">' + item[2] + '</div></article>'
+    $("#kpis").innerHTML = cards.map(([label, value, unit, icon]) =>
+      '<article class="kpi"><div class="kpi-label"><span>' + label + '</span><b>' + icon + '</b></div>' +
+      '<strong>' + fmt(value) + '</strong><small>' + unit + '</small></article>'
     ).join("");
-    table.innerHTML = sorted.map((row) =>
-      "<tr><td>" + row.name_ar + "</td><td>" + number(row.total_establishments) + "</td><td>" +
-      number(row.total_establishments / reported.total_establishments * 100) + "%</td><td>" +
-      number(row.private_establishments) + "</td><td>" + number(row.public_establishments) + "</td><td>" + number(row.employees_end_of_year) + "</td></tr>"
-    ).join("");
-    status.textContent = dataset.dataset_name_ar + " · " + dataset.governorates.length + " محافظة · الجدول " + dataset.table_number;
-    const governorateTotal = dataset.governorates.reduce((sum, row) => sum + row.total_establishments, 0);
-    const difference = governorateTotal - reported.total_establishments;
-    const employeeRowsTotal = dataset.governorates.reduce((sum, row) => sum + row.employees_end_of_year, 0);
-    const employeeDifference = employeeRowsTotal - reported.employees_end_of_year;
-    const establishmentNote = difference === 0
-      ? "إجمالي المنشآت: مطابق."
-      : "إجمالي المنشآت: فرق " + number(Math.abs(difference)) + " منشأة بين مجموع المحافظات والإجمالي المنشور.";
-    const employeeNote = employeeDifference === 0
-      ? "المشتغلون: مطابق."
-      : "المشتغلون: فرق " + number(Math.abs(employeeDifference)) + " فرد بين مجموع المحافظات والإجمالي المنشور.";
-    quality.textContent = establishmentNote + " " + employeeNote +
-      " يذكر CAPMAS أن فروق جمع التفاصيل قد تنتج عن التقريب؛ لم يتم تعديل أي قيمة.";
-  } catch {
-    status.textContent = "تعذر تحميل مجموعة CAPMAS.";
-    quality.textContent = "لا توجد بيانات معروضة.";
+    $("#active-scenario").textContent = scenarioNames[state.scenario] + " · " + state.horizon + " سنوات";
   }
-}
-
-function renderCapmasAnalytics(analysis) {
-  const establishmentShare = analysis.top_five_establishments.share_pct;
-  const employmentShare = analysis.top_five_employment.share_pct;
-  $("#capmas-concentration-chart").innerHTML = [
-    ["المنشآت", establishmentShare],
-    ["المشتغلون", employmentShare]
-  ].map((item) =>
-    '<div class="concentration-item"><div class="concentration-label"><span>' + item[0] +
-    '</span><strong>' + number(item[1]) + '%</strong></div><div class="concentration-track"><span style="width:' +
-    item[1] + '%"></span></div></div>'
-  ).join("");
-  $("#capmas-concentration-note").textContent =
-    "أكبر خمس محافظات تستحوذ على " + number(employmentShare) +
-    "% من المشتغلين مقابل " + number(establishmentShare) +
-    "% من المنشآت؛ فرق التركّز " +
-    number(analysis.employment_vs_establishment_concentration_gap_pp) + " نقطة مئوية.";
-  $("#capmas-intensity-table").innerHTML = analysis.top_five_employment_intensity.map((row) =>
-    "<tr><td>" + row.name_ar + "</td><td>" + number(row.employees_per_establishment) + "</td></tr>"
-  ).join("");
-
-  const activity = analysis.economic_activity;
-  if (activity) {
-    const topRows = activity.sectors.slice(0, 8);
-    const maxShare = Math.max(...topRows.map((row) => row.share_pct));
-    $("#capmas-sector-chart").innerHTML = topRows.map((row) =>
-      '<div class="sector-bar-row"><div class="sector-bar-label"><span>' + row.name_ar +
-      '</span><strong>' + number(row.share_pct) + '%</strong></div><div class="concentration-track"><span style="width:' +
-      (row.share_pct / maxShare * 100) + '%"></span></div></div>'
+  function renderTrend() {
+    const base = allBase();
+    const points = Array.from({ length: state.horizon + 1 }, (_, year) => {
+      const result = sim.calculateScenario(base, { ...assumptions(), horizon: year || 1 });
+      return { year, value: year === 0 ? base.activity : result.activityIndex };
+    });
+    const values = points.map((item) => item.value);
+    const min = Math.min(...values) - 3;
+    const max = Math.max(...values) + 3;
+    const x = (index) => 44 + index * (690 / Math.max(1, points.length - 1));
+    const y = (value) => 210 - ((value - min) / (max - min || 1)) * 165;
+    const path = points.map((item, index) => (index ? "L" : "M") + x(index) + " " + y(item.value)).join(" ");
+    const dots = points.map((item, index) =>
+      '<circle cx="' + x(index) + '" cy="' + y(item.value) + '" r="4" fill="#e5bd70"><title>' +
+      item.year + " سنة: " + fmt(item.value) + '</title></circle>'
     ).join("");
-    $("#capmas-sector-table").innerHTML = activity.sectors.map((row) =>
-      "<tr><td>" + row.name_ar + "</td><td>" + number(row.total_establishments) +
-      "</td><td>" + number(row.share_pct) + "%</td><td>" + number(row.private_share_pct) +
-      "%</td><td>" + number(row.public_share_pct) + "%</td></tr>"
+    const grid = [50, 100, 150, 200].map((line) =>
+      '<line x1="35" y1="' + line + '" x2="745" y2="' + line + '" stroke="#26364b" stroke-dasharray="4 6"/>'
     ).join("");
-    $("#capmas-sector-analysis-note").textContent =
-      "أكبر ثلاث مجموعات نشاط تمثل " + number(activity.top_three_share_pct) +
-      "% من إجمالي المنشآت المنشور. هذا تركّز في عدد المنشآت وليس في الناتج أو القيمة المضافة.";
+    $("#trend-chart").innerHTML = '<svg viewBox="0 0 780 245" role="img" aria-label="تطور مؤشر النشاط في السيناريو المختار">' +
+      grid + '<path d="' + path + '" fill="none" stroke="#e5bd70" stroke-width="3" stroke-linecap="round"/>' + dots +
+      points.map((item, index) => '<text x="' + x(index) + '" y="235" text-anchor="middle" fill="#91a1b5" font-size="11">' + item.year + '</text>').join("") +
+      '</svg>';
+    $("#trend-caption").textContent = "المؤشر يبدأ من خط أساس افتراضي 100 تقريباً، ويُعاد حسابه وفق الفرضيات المختارة.";
   }
-}
-
-function renderSources() {
-  $("#source-grid").innerHTML = state.data.sources.sources.map((source) =>
-    '<article class="source-card"><div class="source-meta">' + source.type_ar + '</div><h4>' + source.name_ar + '</h4><p>' + source.description_ar +
-    '</p><a href="' + source.url + '" target="_blank" rel="noopener noreferrer">زيارة المصدر المرجعي ↗</a></article>'
-  ).join("");
-}
-
-function render() {
-  renderFilters();
-  renderKpis();
-  renderTrend();
-  renderSectors();
-  renderRegions();
-  renderSources();
-}
-
-$("#sector-filter").addEventListener("change", (event) => {
-  state.selectedSector = event.target.value;
-  render();
-});
-$("#about-button").addEventListener("click", () => $("#about-dialog").showModal());
-$("#close-dialog").addEventListener("click", () => $("#about-dialog").close());
-
-loadData().catch((error) => {
-  $("#kpi-grid").innerHTML = '<div class="panel" role="alert">تعذر تحميل بيانات العرض. افتح المشروع عبر خادم محلي أو GitHub Pages بدلاً من فتح الملف مباشرة.</div>';
-  console.error(error);
-});
+  function renderSectors() {
+    $("#sector-cards").innerHTML = data.sectors.map((sector) => {
+      const result = sim.calculateScenario(sector, assumptions());
+      return '<button type="button" class="sector-card ' + (state.sector === sector.id ? "selected" : "") +
+        '" data-sector="' + sector.id + '"><span>' + sector.name + '</span><strong>' +
+        fmt(result.activityIndex) + '</strong><small>' + sector.description + '</small></button>';
+    }).join("");
+    $("#sector-cards").querySelectorAll("[data-sector]").forEach((button) => button.addEventListener("click", () => {
+      state.sector = state.sector === button.dataset.sector ? "all" : button.dataset.sector;
+      update();
+    }));
+  }
+  function renderRegions() {
+    const rows = data.regions.map((region) => ({ ...region, projected: sim.projectRegion(region, assumptions()) }));
+    rows.sort((a, b) => b.projected.serviceIndex - a.projected.serviceIndex);
+    $("#region-table").innerHTML = rows.map((region) =>
+      '<tr class="' + (region.id === state.region ? "selected-row" : "") + '"><td><button class="row-select" type="button" data-region="' +
+      region.id + '">' + region.name + '</button></td><td>' + fmt(region.projected.serviceIndex) +
+      '</td><td>' + fmt(region.projected.investmentIndex) + '</td><td>' + fmt(region.projected.jobs) + '</td></tr>'
+    ).join("");
+    $("#region-table").querySelectorAll("[data-region]").forEach((button) => button.addEventListener("click", () => {
+      state.region = button.dataset.region;
+      update();
+    }));
+    const selected = rows.find((item) => item.id === state.region) || rows[0];
+    $("#region-detail").innerHTML = '<strong>' + selected.name + '</strong><span>مؤشر الخدمات: ' +
+      fmt(selected.projected.serviceIndex) + '</span><span>مؤشر الاستثمار: ' +
+      fmt(selected.projected.investmentIndex) + '</span><span>التشغيل: ' +
+      fmt(selected.projected.jobs) + ' ألف فرصة افتراضية</span>';
+  }
+  function renderComparisons() {
+    const base = allBase();
+    const scenarios = ["conservative", "balanced", "accelerated"];
+    $("#scenario-comparison").innerHTML = scenarios.map((scenario) => {
+      const result = sim.calculateScenario(base, { ...assumptions(), scenario });
+      return '<article class="compare-card ' + (scenario === state.scenario ? "active" : "") +
+        '"><span>' + scenarioNames[scenario] + '</span><strong>' + fmt(result.activityIndex) +
+        '</strong><small>مؤشر النشاط · ' + fmt(result.employment) + ' ألف فرصة عمل افتراضية</small>' +
+        '<button type="button" data-scenario="' + scenario + '">اعتماد السيناريو</button></article>';
+    }).join("");
+    $("#scenario-comparison").querySelectorAll("[data-scenario]").forEach((button) => button.addEventListener("click", () => {
+      state.scenario = button.dataset.scenario;
+      update();
+    }));
+  }
+  function update() {
+    updateControls();
+    renderKpis();
+    renderTrend();
+    renderSectors();
+    renderRegions();
+    renderComparisons();
+  }
+  ["scenario", "sector", "region"].forEach((id) => $("#" + id).addEventListener("change", (event) => {
+    state[id] = event.target.value;
+    update();
+  }));
+  [["investment", "investmentRate"], ["productivity", "productivityGain"], ["horizon", "horizon"]].forEach(([id, key]) =>
+    $("#" + id).addEventListener("input", (event) => {
+      state[key] = Number(event.target.value);
+      update();
+    })
+  );
+  $("#reset").addEventListener("click", () => {
+    Object.assign(state, data.defaults, { sector: "all", region: data.regions[0].id });
+    update();
+  });
+  $("#export").addEventListener("click", () => {
+    const payload = {
+      classification: "synthetic_simulation_only",
+      generatedAt: new Date().toISOString(),
+      assumptions: assumptions(),
+      sector: state.sector,
+      region: state.region,
+      nationalIndicators: sim.calculateScenario(allBase(), assumptions()),
+      note: "All values are synthetic scenario outputs, not official statistics or forecasts."
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "enip-simulation-scenario.json";
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+  $("#print").addEventListener("click", () => window.print());
+  update();
+})();
