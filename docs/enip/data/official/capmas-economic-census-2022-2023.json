@@ -1,0 +1,296 @@
+{
+  "dataset_id": "CAPMAS-ECO-CEN-2022-2023-T2-1",
+  "dataset_name_ar": "التعداد الاقتصادي المصري 2022/2023 — مؤشرات المنشآت والمشتغلين حسب المحافظة",
+  "dataset_name_en": "Egyptian Economic Census 2022/2023 — Establishment and Employment Indicators by Governorate",
+  "data_classification": "official_aggregate_publication",
+  "publisher": "Central Agency for Public Mobilization and Statistics (CAPMAS)",
+  "reference_id": "DDI-EGY-CAPMAS-ECOCEN-2023-V01",
+  "reference_period": "2022/2023",
+  "table_number": "2-1",
+  "printed_page": 351,
+  "source": {
+    "study_url": "https://www.censusinfo.capmas.gov.eg/en/index.php/catalog/821",
+    "report_url": "https://censusinfo.capmas.gov.eg/Metadata-ar-v4.2/index.php/catalog/1948/download/7077",
+    "metadata_url": "https://www.censusinfo.capmas.gov.eg/en/index.php/catalog/821/study-description",
+    "citation": "CAPMAS, Egyptian Economic Census 2022/2023, Tables (2-1) and (2-14), printed pages 351 and 366.",
+    "tables": [
+      {
+        "table_number": "2-1",
+        "printed_page": 351,
+        "title_en": "Number of Establishments by Sector and Governorate (Egypt)",
+        "title_ar": "عدد المنشآت طبقاً للقطاع والمحافظة"
+      },
+      {
+        "table_number": "2-14",
+        "printed_page": 366,
+        "title_en": "Number of Establishments and Employees at the End of the Year by Educational Status, Sex and Governorate (Egypt)",
+        "title_ar": "عدد المنشآت والمشتغلين في نهاية العام طبقاً للحالة التعليمية والنوع والمحافظة"
+      }
+    ],
+    "rounding_note": "The CAPMAS report states in its methodology section that table totals may not equal the sum of their component rows because of rounding."
+  },
+  "usage_conditions": {
+    "status": "statistical_purposes_only",
+    "copyright": "CAPMAS 2026",
+    "redistribution_license": "not_declared_as_open_license",
+    "microdata_included": false,
+    "note": "This normalized aggregate extract is included for statistical analysis with source attribution. The source metadata states statistical-purpose use conditions and CAPMAS copyright. It is not relicensed under the repository MIT license. No establishment-level records or microdata are included."
+  },
+  "reported_national_totals": {
+    "total_establishments": 3858049,
+    "public_establishments": 5917,
+    "private_establishments": 3852132,
+    "employees_end_of_year": 14529240
+  },
+  "reconciliation_note": "The 27 governorate rows sum to 3,858,047 establishments (5,917 public and 3,852,130 private), two below the published national total of 3,858,049. The year-end employee rows sum to 14,529,239, one below the published total of 14,529,240. CAPMAS notes that table totals may differ from the sum of components due to rounding. Original values are preserved without adjustment.",
+  "governorates": [
+    {
+      "id": "cairo",
+      "name_ar": "القاهرة",
+      "name_en": "Cairo",
+      "total_establishments": 484626,
+      "public_establishments": 1135,
+      "private_establishments": 483491,
+      "employees_end_of_year": 2643738
+    },
+    {
+      "id": "alexandria",
+      "name_ar": "الإسكندرية",
+      "name_en": "Alexandria",
+      "total_establishments": 276521,
+      "public_establishments": 437,
+      "private_establishments": 276084,
+      "employees_end_of_year": 1259474
+    },
+    {
+      "id": "port-said",
+      "name_ar": "بورسعيد",
+      "name_en": "Port Said",
+      "total_establishments": 39360,
+      "public_establishments": 78,
+      "private_establishments": 39282,
+      "employees_end_of_year": 178970
+    },
+    {
+      "id": "suez",
+      "name_ar": "السويس",
+      "name_en": "Suez",
+      "total_establishments": 30904,
+      "public_establishments": 89,
+      "private_establishments": 30815,
+      "employees_end_of_year": 147870
+    },
+    {
+      "id": "damietta",
+      "name_ar": "دمياط",
+      "name_en": "Damietta",
+      "total_establishments": 129136,
+      "public_establishments": 106,
+      "private_establishments": 129030,
+      "employees_end_of_year": 378995
+    },
+    {
+      "id": "dakahlia",
+      "name_ar": "الدقهلية",
+      "name_en": "Dakahlia",
+      "total_establishments": 301808,
+      "public_establishments": 234,
+      "private_establishments": 301574,
+      "employees_end_of_year": 848836
+    },
+    {
+      "id": "sharqia",
+      "name_ar": "الشرقية",
+      "name_en": "Sharqia",
+      "total_establishments": 284529,
+      "public_establishments": 274,
+      "private_establishments": 284255,
+      "employees_end_of_year": 1029578
+    },
+    {
+      "id": "qalyubia",
+      "name_ar": "القليوبية",
+      "name_en": "Qalyubia",
+      "total_establishments": 229610,
+      "public_establishments": 254,
+      "private_establishments": 229356,
+      "employees_end_of_year": 857649
+    },
+    {
+      "id": "kafr-el-sheikh",
+      "name_ar": "كفر الشيخ",
+      "name_en": "Kafr El Sheikh",
+      "total_establishments": 127239,
+      "public_establishments": 155,
+      "private_establishments": 127084,
+      "employees_end_of_year": 318523
+    },
+    {
+      "id": "gharbia",
+      "name_ar": "الغربية",
+      "name_en": "Gharbia",
+      "total_establishments": 242979,
+      "public_establishments": 217,
+      "private_establishments": 242762,
+      "employees_end_of_year": 655491
+    },
+    {
+      "id": "monufia",
+      "name_ar": "المنوفية",
+      "name_en": "Monufia",
+      "total_establishments": 165737,
+      "public_establishments": 172,
+      "private_establishments": 165565,
+      "employees_end_of_year": 524011
+    },
+    {
+      "id": "beheira",
+      "name_ar": "البحيرة",
+      "name_en": "Beheira",
+      "total_establishments": 226094,
+      "public_establishments": 297,
+      "private_establishments": 225797,
+      "employees_end_of_year": 679053
+    },
+    {
+      "id": "ismailia",
+      "name_ar": "الإسماعيلية",
+      "name_en": "Ismailia",
+      "total_establishments": 56348,
+      "public_establishments": 99,
+      "private_establishments": 56249,
+      "employees_end_of_year": 204534
+    },
+    {
+      "id": "giza",
+      "name_ar": "الجيزة",
+      "name_en": "Giza",
+      "total_establishments": 379071,
+      "public_establishments": 458,
+      "private_establishments": 378613,
+      "employees_end_of_year": 1974505
+    },
+    {
+      "id": "beni-suef",
+      "name_ar": "بني سويف",
+      "name_en": "Beni Suef",
+      "total_establishments": 98025,
+      "public_establishments": 183,
+      "private_establishments": 97842,
+      "employees_end_of_year": 310843
+    },
+    {
+      "id": "fayoum",
+      "name_ar": "الفيوم",
+      "name_en": "Fayoum",
+      "total_establishments": 182849,
+      "public_establishments": 135,
+      "private_establishments": 182714,
+      "employees_end_of_year": 473153
+    },
+    {
+      "id": "minya",
+      "name_ar": "المنيا",
+      "name_en": "Minya",
+      "total_establishments": 152341,
+      "public_establishments": 270,
+      "private_establishments": 152071,
+      "employees_end_of_year": 466663
+    },
+    {
+      "id": "assiut",
+      "name_ar": "أسيوط",
+      "name_en": "Assiut",
+      "total_establishments": 100748,
+      "public_establishments": 211,
+      "private_establishments": 100537,
+      "employees_end_of_year": 309082
+    },
+    {
+      "id": "sohag",
+      "name_ar": "سوهاج",
+      "name_en": "Sohag",
+      "total_establishments": 121112,
+      "public_establishments": 259,
+      "private_establishments": 120853,
+      "employees_end_of_year": 347984
+    },
+    {
+      "id": "qena",
+      "name_ar": "قنا",
+      "name_en": "Qena",
+      "total_establishments": 80691,
+      "public_establishments": 210,
+      "private_establishments": 80481,
+      "employees_end_of_year": 234716
+    },
+    {
+      "id": "aswan",
+      "name_ar": "أسوان",
+      "name_en": "Aswan",
+      "total_establishments": 42052,
+      "public_establishments": 190,
+      "private_establishments": 41862,
+      "employees_end_of_year": 155687
+    },
+    {
+      "id": "luxor",
+      "name_ar": "الأقصر",
+      "name_en": "Luxor",
+      "total_establishments": 42461,
+      "public_establishments": 80,
+      "private_establishments": 42381,
+      "employees_end_of_year": 150838
+    },
+    {
+      "id": "red-sea",
+      "name_ar": "البحر الأحمر",
+      "name_en": "Red Sea",
+      "total_establishments": 20627,
+      "public_establishments": 104,
+      "private_establishments": 20523,
+      "employees_end_of_year": 169300
+    },
+    {
+      "id": "new-valley",
+      "name_ar": "الوادي الجديد",
+      "name_en": "New Valley",
+      "total_establishments": 8685,
+      "public_establishments": 52,
+      "private_establishments": 8633,
+      "employees_end_of_year": 24504
+    },
+    {
+      "id": "matrouh",
+      "name_ar": "مطروح",
+      "name_en": "Matrouh",
+      "total_establishments": 20155,
+      "public_establishments": 62,
+      "private_establishments": 20093,
+      "employees_end_of_year": 81173
+    },
+    {
+      "id": "north-sinai",
+      "name_ar": "شمال سيناء",
+      "name_en": "North Sinai",
+      "total_establishments": 7842,
+      "public_establishments": 52,
+      "private_establishments": 7790,
+      "employees_end_of_year": 25968
+    },
+    {
+      "id": "south-sinai",
+      "name_ar": "جنوب سيناء",
+      "name_en": "South Sinai",
+      "total_establishments": 6497,
+      "public_establishments": 104,
+      "private_establishments": 6393,
+      "employees_end_of_year": 78101
+    }
+  ],
+  "scope_notes": [
+    "Employees at year-end are census-reported establishment employees, not the national labour force or total employment in Egypt.",
+    "The census coverage is establishment-based; the OECD notes that the 2022/23 census covers fixed establishments and excludes activities conducted from movable locations in several sectors.",
+    "Reported national employee total is 14,529,240; the sum of the 27 governorate rows is 14,529,239. The one-person difference is preserved and flagged."
+  ]
+}
