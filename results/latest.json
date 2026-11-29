@@ -1,18 +1,17 @@
 {
   "schema_version": "1.0",
-  "task_id": "enip-20261129-official02",
-  "engine_version": "9e05b2fc5459dce8917f159fd1e2813d9a334168",
+  "task_id": "enip-20261129-official03",
+  "engine_version": "78e3ccee63af11db47bbc7ac92deb80c67e20271",
   "status": "partial",
-  "generated_at": "2026-11-29T00:09:23.144794Z",
-  "summary": "ENGINE did not return a complete, parseable structured response.",
+  "generated_at": "2026-11-29T00:12:09.487536Z",
+  "summary": "The World Bank API provided data on fixed broadband subscriptions in Egypt from 2023 to 2024, but only includes data for 2023. The data is not available for 2024, so it is not considered valid.",
   "findings": [],
   "sources": [
     {
-      "title": "Central Bank of Egypt official statistics",
+      "title": "Central Bank of Egypt statistics",
       "url": "https://www.cbe.org.eg/en/economic-research/statistics",
       "source_type": "provided_reference",
-      "status": "fetched",
-      "excerpt": "Request Rejected\nThe requested URL was rejected. Please consult with your administrator.\n\nYour support ID is f072ba79-e675-4d82-b4cc-744dcde79db0\n\n[Go Back]"
+      "status": "provided_unverified"
     },
     {
       "title": "MCIT official indicators",
@@ -24,20 +23,22 @@
       "title": "CAPMAS official portal",
       "url": "https://www.capmas.gov.eg/",
       "source_type": "provided_reference",
-      "status": "fetched",
-      "excerpt": "الجهاز المركزي للتعبئة العامة والإحصاء"
+      "status": "provided_unverified"
     },
     {
-      "title": "World Bank official Egypt fixed broadband indicator API",
-      "url": "https://api.worldbank.org/v2/country/EGY/indicator/IT.NET.BBND.P2?format=json",
+      "title": "World Bank API — Egypt fixed broadband 2023–2024",
+      "url": "https://api.worldbank.org/v2/country/EGY/indicator/IT.NET.BBND.P2?format=json&date=2023%3A2024&per_page=10",
       "source_type": "provided_reference",
       "status": "fetched",
-      "excerpt": "[\n{\n\"page\": 1,\n\"pages\": 2,\n\"per_page\": 50,\n\"total\": 66,\n\"sourceid\": \"2\",\n\"lastupdated\": \"2026-11-11\"\n},\n[\n{\n\"indicator\": {\n\"id\": \"IT.NET.BBND.P2\",\n\"value\": \"Fixed broadband subscriptions (per 100 people)\"\n},\n\"country\": {\n\"id\": \"EG\",\n\"value\": \"Egypt, Arab Rep.\"\n},\n\"countryiso3code\": \"EGY\",\n\"date\": \"2025\",\n\"value\": null,\n\"unit\": \"\",\n\"obs_status\": \"\",\n\"decimal\": 2\n},\n{\n\"indicator\": {\n\"id\": \"IT.NET.BBND.P2\",\n\"value\": \"Fixed broadband subscriptions (per 100 people)\"\n},\n\"country\": {\n\"id\": \"EG\",\n\"value"
+      "excerpt": "[\n{\n\"page\": 1,\n\"pages\": 1,\n\"per_page\": 10,\n\"total\": 2,\n\"sourceid\": \"2\",\n\"lastupdated\": \"2026-11-11\"\n},\n[\n{\n\"indicator\": {\n\"id\": \"IT.NET.BBND.P2\",\n\"value\": \"Fixed broadband subscriptions (per 100 people)\"\n},\n\"country\": {\n\"id\": \"EG\",\n\"value\": \"Egypt, Arab Rep.\"\n},\n\"countryiso3code\": \"EGY\",\n\"date\": \"2024\",\n\"value\": 11.6871225241757,\n\"unit\": \"\",\n\"obs_status\": \"\",\n\"decimal\": 2\n},\n{\n\"indicator\": {\n\"id\": \"IT.NET.BBND.P2\",\n\"value\": \"Fixed broadband subscriptions (per 100 people)\"\n},\n\"country\": {\n\"id\": \""
     }
   ],
   "assumptions": [],
   "limitations": [
-    "ENGINE response was not valid complete JSON; manual review is required.",
-    "Could not fetch https://mcit.gov.eg/en/Indicators: URLError: [Errno 104] Connection reset by peer."
+    "Unrecognized evidence reference omitted from finding 1.",
+    "Finding 1 was omitted because it has no fetched source citation.",
+    "Source content was blocked or insufficient for evidence from https://www.cbe.org.eg/en/economic-research/statistics.",
+    "Could not fetch https://mcit.gov.eg/en/Indicators: URLError: [Errno 104] Connection reset by peer.",
+    "Source content was blocked or insufficient for evidence from https://www.capmas.gov.eg/."
   ]
 }
