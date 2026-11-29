@@ -144,7 +144,7 @@
       [item.name_ar,item.sector_ar,item.geographic_scope_ar,item.concept_ar].join(" ").toLocaleLowerCase("ar").includes(normalized)
     );
     $("#project-gates").innerHTML = '<b>بوابات الجاهزية قبل اعتماد أي مشروع</b><div>' +
-      globalThis.ENIP_PROJECT_DATA.required_gates.map((gate) => '<span>' + escapeHtml(gate.replaceAll("_"," ")) + '</span>').join("") + '</div>';
+      globalThis.ENIP_PROJECT_DATA.required_gates.map((gate) => '<span>' + escapeHtml(gate.replace(/_/g," ")) + '</span>').join("") + '</div>';
     $("#project-list").innerHTML = projects.map((item,index) =>
       '<article class="project-card"><div class="project-top"><span>' + String(index+1).padStart(2,"0") +
       '</span><small>' + escapeHtml(item.sector_ar) + '</small></div><h3>' + escapeHtml(item.name_ar) +
