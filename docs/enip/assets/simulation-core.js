@@ -3,7 +3,7 @@
   const SCENARIOS = Object.freeze({ conservative: 0.65, balanced: 1, accelerated: 1.3 });
   const clamp = (value, min, max) => Math.min(max, Math.max(min, Number(value) || 0));
   function normalizeAssumptions(input = {}) {
-    const scenario = Object.hasOwn(SCENARIOS, input.scenario) ? input.scenario : "balanced";
+    const scenario = Object.prototype.hasOwnProperty.call(SCENARIOS, input.scenario) ? input.scenario : "balanced";
     return {
       scenario,
       investmentRate: clamp(input.investmentRate ?? 15, 0, 30),
