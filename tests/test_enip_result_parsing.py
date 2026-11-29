@@ -35,7 +35,8 @@ class EnipResultParsingTests(unittest.TestCase):
     def test_model_cannot_inject_unprovided_source_urls(self):
         response = '{"summary":"Assessment","findings":[{"claim":"Observation","evidence_refs":["https://fake.example"],"confidence":"high"}],"assumptions":[],"limitations":[]}'
         result = build_result(self.valid_task(), response, "test-version", "2026-11-28T18:00:00Z")
-        self.assertNotIn("evidence_refs", result["findings"][0])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["findings"], [])
         self.assertEqual(result["sources"][0]["url"], "https://www.tra.gov.eg/")
 
 
