@@ -10,6 +10,11 @@ from tools.web_research import WebResearch, normalize_url
 MAX_SEARCH_QUERIES = 2
 MAX_SOURCES = 4
 MAX_EXCERPT_CHARS = 2000
+MIN_SUBSTANTIVE_CHARS = 120
+BLOCKED_CONTENT_MARKERS = (
+    "request rejected", "requested url was rejected", "access denied",
+    "403 forbidden", "captcha", "verify you are human", "cloudflare ray id",
+)
 
 
 def _safe_error_detail(exc: Exception) -> str:
@@ -18,6 +23,14 @@ def _safe_error_detail(exc: Exception) -> str:
     detail = str(reason if reason is not None else exc).strip()
     detail = " ".join(detail.split())
     return detail[:180] or type(exc).__name__
+
+
+def _is_substantive_content(value: str) -> bool:
+    normalized = " ".join(value.split())
+    lowered = normalized.casefold()
+    if len(normalized) < MIN_SUBSTANTIVE_CHARS:
+        return False
+    return not any(marker in lowered for marker in BLOCKED_CONTENT_MARKERS)
 
 
 def collect_research(task: dict[str, Any], research: Any | None = None) -> dict[str, Any]:
@@ -47,11 +60,13 @@ def collect_research(task: dict[str, Any], research: Any | None = None) -> dict[
         try:
             excerpt = client.fetch_markdown(normalized, max_chars=MAX_EXCERPT_CHARS)
             excerpt = excerpt.strip()[:MAX_EXCERPT_CHARS] if isinstance(excerpt, str) else ""
-            if excerpt:
+            if _is_substantive_content(excerpt):
                 item["status"] = "fetched"
                 item["excerpt"] = excerpt
             else:
-                limitations.append(f"No readable page content was retrieved from {normalized}.")
+                limitations.append(
+                    f"Source content was blocked or insufficient for evidence from {normalized}."
+                )
         except Exception as exc:  # Network and parser failures are non-fatal by design.
             detail = _safe_error_detail(exc)
             limitations.append(
