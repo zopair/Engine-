@@ -59,8 +59,8 @@ class EnipBridgeTests(unittest.TestCase):
         task = self.valid_task()
         response = '{"summary":"Assessment","findings":[{"claim":"Preliminary hypothesis","evidence_refs":[{"url":"https://unknown.example/"}]}],"assumptions":[],"limitations":[]}'
         result = build_result(task, response, "test-version", "2026-11-28T18:00:00Z")
-        self.assertEqual(result["status"], "completed")
-        self.assertNotIn("evidence_refs", result["findings"][0])
+        self.assertEqual(result["status"], "partial")
+        self.assertEqual(result["findings"], [])
         self.assertTrue(any("Unrecognized evidence reference" in item for item in result["limitations"]))
 
 
