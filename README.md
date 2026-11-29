@@ -17,7 +17,7 @@ The public ENIP showcase is a **simulation-only, client-side prototype** hosted 
 - The browser does not fetch data from Egyptian authorities, international organizations, or third-party APIs.
 - Users can change scenario type, assumed investment and productivity rates, time horizon, sector, and governorate; indicators, charts, regional comparisons, and scenario sensitivity update locally.
 - The current prototype works without a backend, login, API key, or paid service. It is designed responsively for phones, tablets, laptops, and desktop screens.
-- Scenarios can be exported as JSON or printed for review.
+- Scenarios can be exported as JSON or printed for review. Browser behavior is covered by five deterministic Node tests in CI.
 
 ## 1. Project Overview & Problem Statement
 
