@@ -17,7 +17,7 @@ class FakeResearch:
 
     def fetch_markdown(self, url, max_chars=20000):
         self.fetched.append((url, max_chars))
-        return "# Evidence\nVerified page text."
+        return "This official source contains a substantive description of the published programme, its scope, relevant definitions, and public information for independent review. The extracted text is sufficiently detailed to support a traceable source excerpt."
 
 
 class EnipResearchTests(unittest.TestCase):
@@ -61,6 +61,25 @@ class EnipResearchTests(unittest.TestCase):
             any("TLS handshake was rejected" in item for item in result["limitations"]),
             result["limitations"],
         )
+
+    def test_rejects_access_denied_pages_as_unverified_sources(self):
+        class BlockedResearch(FakeResearch):
+            def fetch_markdown(self, url, max_chars=20000):
+                return "Security gateway response: Request Rejected. The requested URL was rejected. Please consult with your administrator. Support ID: abc123. Contact your administrator for further access details."
+
+        result = collect_research(self.task(), research=BlockedResearch())
+        self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+        self.assertEqual(result["sources"][0]["excerpt"], "")
+        self.assertTrue(any("blocked or insufficient" in item.lower() for item in result["limitations"]))
+
+    def test_rejects_title_only_pages_as_unverified_sources(self):
+        class TitleOnlyResearch(FakeResearch):
+            def fetch_markdown(self, url, max_chars=20000):
+                return "الجهاز المركزي للتعبئة العامة والإحصاء"
+
+        result = collect_research(self.task(), research=TitleOnlyResearch())
+        self.assertEqual(result["sources"][0]["status"], "provided_unverified")
+        self.assertEqual(result["fetched_count"], 0)
 
     def test_research_limits_are_hard_bounded(self):
         class ManyResearch(FakeResearch):
