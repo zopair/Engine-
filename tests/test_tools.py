@@ -80,3 +80,37 @@ def test_fetch_uses_descriptive_user_agent_and_accepts_xhtml(monkeypatch):
     monkeypatch.setattr(web_research.urllib.request, "build_opener", lambda *args: Opener())
     assert "Official content" in web_research._fetch("https://www.tra.gov.eg/")
     assert any(key.lower() == "user-agent" and "ENGINE-Research" in value for key, value in seen.items())
+
+
+def test_public_host_dns_lookup_has_a_hard_timeout(monkeypatch):
+    import subprocess
+    from tools import web_research
+
+    def slow_resolver(*args, **kwargs):
+        assert kwargs["timeout"] == 4
+        raise subprocess.TimeoutExpired(args[0], kwargs["timeout"])
+
+    monkeypatch.setattr(web_research.subprocess, "run", slow_resolver)
+    try:
+        web_research._assert_public_host("https://example.gov.eg/")
+    except ValueError as exc:
+        assert "timed out" in str(exc).lower()
+    else:
+        raise AssertionError("DNS timeout must fail closed")
+
+
+def test_public_host_dns_lookup_rejects_private_resolved_addresses(monkeypatch):
+    import subprocess
+    from tools import web_research
+
+    class Completed:
+        stdout = '["192.168.1.10"]'
+        returncode = 0
+
+    monkeypatch.setattr(web_research.subprocess, "run", lambda *args, **kwargs: Completed())
+    try:
+        web_research._assert_public_host("https://example.gov.eg/")
+    except ValueError as exc:
+        assert "non-public" in str(exc).lower()
+    else:
+        raise AssertionError("private DNS result must be rejected")
