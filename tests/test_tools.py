@@ -116,27 +116,26 @@ def test_public_host_dns_lookup_rejects_private_resolved_addresses(monkeypatch):
         raise AssertionError("private DNS result must be rejected")
 
 
-def test_public_enip_pages_snapshot_contains_required_static_assets():
+def test_public_enip_pages_snapshot_contains_local_simulation_assets():
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1] / "docs" / "enip"
     required = (
         "index.html",
         "assets/app.js",
-        "assets/strategy.js",
-        "assets/engine-bridge.js",
+        "assets/simulation-core.js",
+        "assets/simulation-data.js",
         "assets/styles.css",
-        "data/demo-indicators.json",
-        "data/sources.json",
-        "data/strategy/modules.json",
-        "data/funding/global-grants-atlas.json",
-        "data/funding/grant-ready-projects.json",
-        "data/official/capmas-economic-census-2022-2023.json",
-        "data/official/capmas-economic-activity-2022-2023.json",
-        "data/derived/capmas-analysis.json",
+        "tests/simulation-core.test.cjs",
     )
     missing = [path for path in required if not (root / path).is_file()]
-    assert not missing, f"ENIP public site snapshot is incomplete: {missing}"
+    assert not missing, f"ENIP simulation site is incomplete: {missing}"
     html = (root / "index.html").read_text(encoding="utf-8")
-    assert 'src="assets/engine-bridge.js"' in html
-    assert 'href="assets/styles.css"' in html
+    assert 'src="assets/simulation-data.js"' in html
+    assert 'src="assets/simulation-core.js"' in html
+    assert 'src="assets/app.js"' in html
+    assert "بيانات محاكاة فقط" in html
+    assert "engine-bridge.js" not in html
+    app = (root / "assets/app.js").read_text(encoding="utf-8")
+    assert "fetch(" not in app
+    assert "https://" not in app
