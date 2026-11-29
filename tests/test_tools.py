@@ -142,7 +142,12 @@ def test_public_enip_pages_snapshot_contains_local_simulation_assets():
     simulation_data = (root / "assets" / "simulation-data.js").read_text(encoding="utf-8")
     assert 'classification: "synthetic_simulation_only"' in simulation_data
     assert "https://" not in simulation_data
-    assert not (root / "data").exists(), "Public ENIP demo must not ship official-source datasets"
+    strategy_data = (root / "assets" / "strategy-data.js").read_text(encoding="utf-8")
+    project_data = (root / "assets" / "project-data.js").read_text(encoding="utf-8")
+    assert "https://" not in strategy_data + project_data
+    assert "ENIP_STRATEGY_DATA" in strategy_data and '"number":16' in strategy_data
+    assert "ENIP_PROJECT_DATA" in project_data and '"financing_tracks_ar"' in project_data
+    assert not (root / "data").exists(), "Public ENIP demo must not ship external source datasets"
     css = (root / "assets" / "styles.css").read_text(encoding="utf-8")
     assert "@media(max-width:760px)" in css
     assert "@media(max-width:420px)" in css

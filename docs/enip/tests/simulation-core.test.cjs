@@ -39,3 +39,21 @@ test("region projection stays finite and keeps synthetic label", () => {
   assert.ok(Number.isFinite(result.investmentIndex));
   assert.ok(Number.isFinite(result.jobs));
 });
+
+require("../assets/strategy-data.js");
+require("../assets/project-data.js");
+
+test("strategic library preserves sixteen modules without external source links", () => {
+  assert.equal(globalThis.ENIP_STRATEGY_DATA.modules.length, 16);
+  assert.equal(globalThis.ENIP_STRATEGY_DATA.classification, "strategic_proposals_not_official");
+  assert.ok(!JSON.stringify(globalThis.ENIP_STRATEGY_DATA).includes("https://"));
+});
+
+test("project factory preserves twenty concepts with simulated funding only", () => {
+  assert.equal(globalThis.ENIP_PROJECT_DATA.projects.length, 20);
+  assert.equal(globalThis.ENIP_PROJECT_DATA.classification, "pre_feasibility_synthetic_concepts");
+  assert.ok(globalThis.ENIP_PROJECT_DATA.projects.every((item) =>
+    item.budget_estimate === null && item.financing_tracks_ar.every((track) => track.includes("افتراضي"))
+  ));
+  assert.ok(!JSON.stringify(globalThis.ENIP_PROJECT_DATA).includes("https://"));
+});

@@ -66,6 +66,8 @@ jobs:
         run: |
           node --check docs/enip/assets/simulation-core.js
           node --check docs/enip/assets/simulation-data.js
+          node --check docs/enip/assets/strategy-data.js
+          node --check docs/enip/assets/project-data.js
           node --check docs/enip/assets/app.js
           node --test docs/enip/tests/*.test.cjs
 
