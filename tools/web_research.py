@@ -6,6 +6,8 @@ import ipaddress
 import json
 import re
 import socket
+import subprocess
+import sys
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -31,9 +33,23 @@ def normalize_url(value: str) -> str:
 
 def _assert_public_host(url: str) -> None:
     host = urllib.parse.urlsplit(url).hostname
+    resolver = (
+        "import json,socket,sys; "
+        "print(json.dumps(sorted({item[4][0] for item in "
+        "socket.getaddrinfo(sys.argv[1], None, type=socket.SOCK_STREAM)})))"
+    )
     try:
-        addresses = {item[4][0] for item in socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)}
-    except OSError as exc:
+        completed = subprocess.run(
+            [sys.executable, "-c", resolver, host],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=4,
+        )
+        addresses = set(json.loads(completed.stdout))
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("host DNS lookup timed out") from exc
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         raise ValueError("host DNS lookup failed") from exc
     if not addresses or any(not ipaddress.ip_address(address).is_global for address in addresses):
         raise ValueError("host resolves to a non-public address")
