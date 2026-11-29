@@ -17,7 +17,7 @@ class FakeResearch:
 
     def fetch_markdown(self, url, max_chars=20000):
         self.fetched.append((url, max_chars))
-        return "# Evidence\nVerified page text."
+        return "This official source contains a substantive description of the published programme, its scope, relevant definitions, and public information for independent review. The extracted text is sufficiently detailed to support a traceable source excerpt."
 
 
 class EnipResearchTests(unittest.TestCase):
