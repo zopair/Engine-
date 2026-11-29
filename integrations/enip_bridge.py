@@ -124,8 +124,17 @@ def _normalize_findings(
                     accepted.append(url)
                 elif ref:
                     limitations.append(f"Unrecognized evidence reference omitted from finding {index + 1}.")
-            if accepted:
-                item["evidence_refs"] = accepted
+            if not accepted:
+                limitations.append(
+                    f"Finding {index + 1} was omitted because it has no fetched source citation."
+                )
+                continue
+            item["evidence_refs"] = accepted
+        else:
+            limitations.append(
+                f"Finding {index + 1} was omitted because it has no fetched source citation."
+            )
+            continue
         confidence = finding.get("confidence")
         if isinstance(confidence, str) and confidence.lower() in _VALID_CONFIDENCE:
             item["confidence"] = confidence.lower()
@@ -223,6 +232,8 @@ def build_result(
         )
     else:
         normalized_findings = _normalize_findings(parsed["findings"], evidence, limitations)
+        if len(normalized_findings) < len(parsed["findings"]):
+            status = "partial"
     if fetched_count == 0 and not any("source page content" in item.lower() for item in limitations):
         limitations.append("No source page content was fetched; findings are preliminary.")
     research_limitations = research.get("limitations", [])
