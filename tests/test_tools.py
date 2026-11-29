@@ -114,3 +114,29 @@ def test_public_host_dns_lookup_rejects_private_resolved_addresses(monkeypatch):
         assert "non-public" in str(exc).lower()
     else:
         raise AssertionError("private DNS result must be rejected")
+
+
+def test_public_enip_pages_snapshot_contains_required_static_assets():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "docs" / "enip"
+    required = (
+        "index.html",
+        "assets/app.js",
+        "assets/strategy.js",
+        "assets/engine-bridge.js",
+        "assets/styles.css",
+        "data/demo-indicators.json",
+        "data/sources.json",
+        "data/strategy/modules.json",
+        "data/funding/global-grants-atlas.json",
+        "data/funding/grant-ready-projects.json",
+        "data/official/capmas-economic-census-2022-2023.json",
+        "data/official/capmas-economic-activity-2022-2023.json",
+        "data/derived/capmas-analysis.json",
+    )
+    missing = [path for path in required if not (root / path).is_file()]
+    assert not missing, f"ENIP public site snapshot is incomplete: {missing}"
+    html = (root / "index.html").read_text(encoding="utf-8")
+    assert 'src="assets/engine-bridge.js"' in html
+    assert 'href="assets/styles.css"' in html

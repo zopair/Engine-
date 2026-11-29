@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "task_id": "enip-20261128-0001",
+  "source_platform": "ENIP",
+  "module_id": "digital-infrastructure",
+  "objective": "Identify practical commercial opportunities for Egypt from submarine cable connectivity, landing stations, neutral interconnection, data centres and edge services. Separate verified facts from proposals.",
+  "context": {
+    "country": "Egypt",
+    "audience": "national decision-makers",
+    "scope": "commercial and policy opportunity assessment"
+  },
+  "evidence": [
+    {
+      "label": "National Telecommunications Regulatory Authority",
+      "url": "https://www.tra.gov.eg/"
+    },
+    {
+      "label": "ITIDA",
+      "url": "https://itida.gov.eg/"
+    }
+  ],
+  "constraints": [
+    "Use public, attributable sources only",
+    "Do not infer ownership of submarine cables or an automatic right to transit fees",
+    "Do not claim cloud-region or direct-connect availability without current official evidence",
+    "Label estimates, assumptions and simulations explicitly",
+    "Return actionable options with prerequisites, dependencies and risks"
+  ],
+  "output_contract": {
+    "required_sections": [
+      "executive_summary",
+      "verified_facts",
+      "commercial_opportunities",
+      "regulatory_prerequisites",
+      "potential_partners",
+      "implementation_sequence",
+      "risks_and_alternatives",
+      "sources"
+    ]
+  },
+  "data_policy": {
+    "synthetic_values_allowed": true,
+    "must_label_simulation": true
+  }
+}

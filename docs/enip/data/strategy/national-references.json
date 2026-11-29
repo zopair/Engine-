@@ -1,0 +1,50 @@
+{
+  "catalog_version": "1.0",
+  "policy_ar": "مرجعيات وطنية رسمية أولية. وجود المرجع لا يعني أن كل مشروع متوافق أو معتمد؛ يجب توثيق الإصدار والنطاق والجهة المسؤولة وتحديثه قبل الاستخدام التنفيذي.",
+  "references": [
+    {
+      "id": "egypt-vision-2030",
+      "title_ar": "رؤية مصر 2030 – الاستراتيجية الوطنية للتنمية المستدامة",
+      "publisher_ar": "رئاسة الجمهورية المصرية",
+      "publisher": "Presidency of Egypt",
+      "document_type": "national_strategy",
+      "publication_date": "2023-01-01",
+      "date_precision": "edition_year",
+      "status": "official_strategy_reference",
+      "url": "https://www.presidency.eg/EN/مصر/رؤية-مصر-2030/",
+      "scope_ar": "الإطار الوطني الشامل للأبعاد الاقتصادية والاجتماعية والبيئية والتنمية الإقليمية المتوازنة.",
+      "verified_on": "2026-11-28",
+      "notes_ar": "تُراجع النسخة الرسمية الأحدث قبل تثبيت مؤشرات أو مستهدفات تفصيلية."
+    },
+    {
+      "id": "national-narrative-second-edition",
+      "title_ar": "السردية الوطنية للتنمية الشاملة – الإصدار الثاني",
+      "publisher_ar": "وزارة التخطيط والتنمية الاقتصادية والتعاون الدولي",
+      "publisher": "Ministry of Planning, Economic Development and International Cooperation",
+      "document_type": "national_development_framework",
+      "publication_date": "2026-01-11",
+      "date_precision": "day",
+      "status": "official_ministry_announcement_and_document",
+      "url": "https://moic.gov.eg/index.php/news/2759",
+      "document_url": "https://mped.gov.eg/adminpanel/NationalNarrative/pdfs/EN_Executive_Summary.pdf",
+      "scope_ar": "إطار يربط رؤية مصر 2030 بالاستراتيجيات القطاعية ويؤكد التحول نحو القطاعات الأعلى قيمة والقابلة للتجارة ودور رأس المال البشري.",
+      "verified_on": "2026-11-28",
+      "notes_ar": "الإعلان الرسمي يثبت إطلاق الإصدار الثاني؛ رابط الملخص التنفيذي المرفق يحمل نسخة أولى مؤرخة سبتمبر 2025، لذلك لا يُعامل وحده باعتباره النص الكامل للإصدار الثاني."
+    },
+    {
+      "id": "national-industrial-strategy-2026-2030",
+      "title_ar": "الاستراتيجية الصناعية الوطنية 2026–2030 – الإطار والأولويات المعلنة",
+      "publisher_ar": "الحكومة المصرية – رئاسة الجمهورية ومركز المعلومات ودعم اتخاذ القرار",
+      "publisher": "Egyptian Presidency / State Information Service",
+      "document_type": "official_strategy_announcements",
+      "publication_date": "2026-07-06",
+      "date_precision": "day",
+      "status": "official_government_announcements_not_full_strategy_text",
+      "url": "https://www.presidency.eg/en/قسم-الأخبار/أخبار-رئاسية/news06072026/",
+      "supporting_url": "https://sis.gov.eg/en/media-center/news/idsc-industrial-strategy-2026-2030-focuses-on-6-pillars-to-boost-competitiveness-sustainability/",
+      "scope_ar": "البرامج المعلنة تشمل الخريطة الصناعية، تطوير الموردين، القرى المنتجة، المصانع المتعثرة، تنمية المشروعات الصغيرة والمتوسطة، ورأس المال البشري والجودة والاستدامة.",
+      "verified_on": "2026-11-28",
+      "notes_ar": "المتاح هنا إعلانات حكومية رسمية عن الاستراتيجية ومحاورها وليس نسخة كاملة منشورة من وثيقة الاستراتيجية. لا تُنسب تفاصيل غير منشورة إلى نص رسمي."
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "catalog_name": "Egypt Grant-Ready Projects Factory",
+  "version": "1.0.0",
+  "verified_on": "2026-11-28",
+  "status": "pre_feasibility_portfolio",
+  "policy_ar": "المحفظة تحول الأولويات إلى مفاهيم قابلة للتطوير. المطابقة مع برنامج تمويل هي مسار مرشح وليست تأكيد أهلية أو قبول. لا توجد موازنات أو عوائد مالية مقدرة في هذه النسخة.",
+  "required_gates": [
+    "national_owner_and_mandate",
+    "problem_and_baseline_evidence",
+    "technical_feasibility",
+    "economic_and_financial_feasibility",
+    "environmental_and_social_safeguards",
+    "procurement_and_implementation_capacity",
+    "grant_call_eligibility_and_partner_roles",
+    "measurable_outcomes_and_monitoring"
+  ],
+  "projects": [
+    {
+      "id": "green-industry-efficiency",
+      "name_ar": "رفع كفاءة الطاقة والحرارة المهدرة في المصانع",
+      "sector_ar": "الصناعة والطاقة",
+      "geographic_scope_ar": "منشآت صناعية ومناطق صناعية مختارة",
+      "grant_programme_ids": [
+        "iki-large-2026"
+      ],
+      "concept_ar": "خفض استهلاك الطاقة والانبعاثات وتحسين تنافسية الصناعة عبر تدقيق الطاقة واسترداد الحرارة المهدرة.",
+      "readiness_requirements_ar": "خط أساس لاستهلاك الطاقة، بيانات إنتاج، تدقيق فني، موافقات المصانع، وخطة قياس وتحقق.",
+      "success_metrics_ar": "خفض كثافة الطاقة لكل وحدة منتج؛ الطاقة المستردة؛ خفض الانبعاثات المحقق.",
+      "module_id": "industrial-development",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "green-skills-academy",
+      "name_ar": "أكاديمية المهارات الخضراء للتشغيل الصناعي",
+      "sector_ar": "العمالة والصناعة",
+      "geographic_scope_ar": "مراكز تدريب فني بالتعاون مع المصانع",
+      "grant_programme_ids": [
+        "iki-medium-2026"
+      ],
+      "concept_ar": "تطوير مهارات تركيب وصيانة الطاقة الشمسية وكفاءة الطاقة والتشغيل منخفض الانبعاثات وربط التدريب بالتوظيف.",
+      "readiness_requirements_ar": "تحليل طلب أصحاب العمل، معايير مهنية، مدربون معتمدون، وشراكات توظيف موثقة.",
+      "success_metrics_ar": "المتدربون المعتمدون؛ نسبة التوظيف بعد 6 أشهر؛ استبقاء العاملين.",
+      "module_id": "workforce-skills",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "agro-food-loss-hubs",
+      "name_ar": "مراكز إقليمية لتقليل الفاقد والتصنيع الزراعي",
+      "sector_ar": "الزراعة والتصنيع الغذائي",
+      "geographic_scope_ar": "مناطق إنتاج زراعي وأسواق جملة مختارة",
+      "grant_programme_ids": [
+        "prima-2026"
+      ],
+      "concept_ar": "خفض فاقد المحاصيل عبر الفرز والتبريد والتعبئة والتصنيع الأولي وربط المزارعين بالأسواق.",
+      "readiness_requirements_ar": "دراسة تدفقات المحاصيل، مواسم الإنتاج، فجوة التخزين، نموذج تشغيل، واتفاقات توريد وشراء.",
+      "success_metrics_ar": "نسبة الفاقد قبل/بعد؛ حجم المنتجات المصنعة؛ دخل المنتجين.",
+      "module_id": "agriculture-food",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "water-reuse-farms",
+      "name_ar": "إعادة استخدام المياه المعالجة في الزراعة",
+      "sector_ar": "المياه والزراعة",
+      "geographic_scope_ar": "مناطق زراعية قريبة من محطات معالجة مؤهلة",
+      "grant_programme_ids": [
+        "prima-2026"
+      ],
+      "concept_ar": "تطوير نماذج آمنة وفعالة لإعادة الاستخدام الزراعي مع مراقبة جودة المياه والتربة والمحاصيل.",
+      "readiness_requirements_ar": "تقييم مصدر المياه، معايير الجودة، ملاءمة المحاصيل، موافقات الجهات المختصة، وتكلفة دورة الحياة.",
+      "success_metrics_ar": "متر مكعب معاد استخدامه بأمان؛ إنتاجية وحدة المياه؛ الالتزام بمعايير الجودة.",
+      "module_id": "agriculture-food",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "smart-irrigation-energy",
+      "name_ar": "الري الذكي بالطاقة المتجددة",
+      "sector_ar": "المياه والزراعة والطاقة",
+      "geographic_scope_ar": "مزارع تجريبية في مناطق تعاني ضغطاً مائياً",
+      "grant_programme_ids": [
+        "prima-2026"
+      ],
+      "concept_ar": "دمج الاستشعار وجدولة الري والطاقة الشمسية لخفض استهلاك المياه والطاقة في المزرعة.",
+      "readiness_requirements_ar": "خط أساس لاستهلاك المياه والطاقة، بيانات تربة ومحاصيل، تصميم تجريبي، وتقييم أثر مستقل.",
+      "success_metrics_ar": "خفض استهلاك المياه؛ إنتاجية الفدان؛ تكلفة الطاقة لكل طن.",
+      "module_id": "agriculture-food",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "climate-resilient-seeds",
+      "name_ar": "بذور ومحاصيل أكثر تحملاً للإجهاد المناخي",
+      "sector_ar": "الزراعة والبحث العلمي",
+      "geographic_scope_ar": "محطات بحوث ومناطق زراعية متعددة",
+      "grant_programme_ids": [
+        "prima-2026"
+      ],
+      "concept_ar": "تجارب تطبيقية لتقييم أصناف أكثر تحملاً للحرارة والملوحة والجفاف مع نظم إكثار وإرشاد زراعي.",
+      "readiness_requirements_ar": "شراكة بحثية، تراخيص وتجارب معتمدة، بيانات متعددة المواسم، وخطة إتاحة للمزارعين.",
+      "success_metrics_ar": "أصناف مختبرة؛ إنتاجية تحت الإجهاد؛ نسبة تبني المزارعين.",
+      "module_id": "agriculture-food",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "coastal-ecosystem-restoration",
+      "name_ar": "استعادة النظم البيئية الساحلية",
+      "sector_ar": "السواحل والتنوع البيولوجي",
+      "geographic_scope_ar": "مواقع ساحلية تحددها دراسات بيئية",
+      "grant_programme_ids": [
+        "iki-large-2026"
+      ],
+      "concept_ar": "حماية واستعادة الموائل الساحلية وربط الرصد البيئي بمشاركة المجتمعات المحلية.",
+      "readiness_requirements_ar": "خط أساس للتنوع البيولوجي، تقييم أثر بيئي، حقوق استخدام الأراضي، ومشاركة مجتمعية.",
+      "success_metrics_ar": "مساحة موائل مستعادة؛ مؤشرات التنوع؛ استدامة المشاركة المجتمعية.",
+      "module_id": "maritime-ports",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "delta-climate-adaptation",
+      "name_ar": "التكيف مع مخاطر المناخ في الدلتا",
+      "sector_ar": "المياه والمناخ والتنمية الإقليمية",
+      "geographic_scope_ar": "مناطق مختارة من دلتا النيل والساحل الشمالي",
+      "grant_programme_ids": [
+        "iki-large-2026"
+      ],
+      "concept_ar": "حزمة حلول تكيف قائمة على تقييم المخاطر تشمل الطبيعة والبنية التحتية والإنذار المبكر.",
+      "readiness_requirements_ar": "خرائط مخاطر محدثة، نمذجة هيدرولوجية، تقييم اجتماعي، وتنسيق الجهات المسؤولة.",
+      "success_metrics_ar": "الأصول والسكان المستفيدون؛ خفض التعرض للمخاطر؛ زمن الاستجابة.",
+      "module_id": "maritime-ports",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "community-marine-monitoring",
+      "name_ar": "الرصد المجتمعي الرقمي للتنوع البحري",
+      "sector_ar": "السواحل والمجتمعات المحلية",
+      "geographic_scope_ar": "مجتمعات ساحلية وجمعيات بيئية",
+      "grant_programme_ids": [
+        "iki-medium-2026",
+        "gef-sgp-egypt"
+      ],
+      "concept_ar": "تدريب المجتمعات على رصد الموائل والأنواع البحرية باستخدام أدوات رقمية منخفضة التكلفة ومفتوحة.",
+      "readiness_requirements_ar": "شريك محلي مؤهل، بروتوكول علم مواطنين، أجهزة مناسبة، وإدارة جودة البيانات.",
+      "success_metrics_ar": "مواقع مرصودة؛ سجلات موثقة؛ مشاركة المجتمع؛ استخدام البيانات في قرارات الحماية.",
+      "module_id": "maritime-ports",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "industrial-circularity",
+      "name_ar": "تحويل المخلفات الصناعية إلى مدخلات إنتاج",
+      "sector_ar": "الصناعة والاقتصاد الدائري",
+      "geographic_scope_ar": "مناطق صناعية ذات تدفقات مخلفات قابلة للاسترداد",
+      "grant_programme_ids": [
+        "iki-large-2026",
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "إنشاء سلاسل قيمة صناعية لإعادة الاستخدام والتدوير وتقليل المخلفات والمواد الخام المستوردة.",
+      "readiness_requirements_ar": "ميزان كتلي للمخلفات، اختبارات جودة، مشترون للمواد المستردة، ومراجعة التراخيص البيئية.",
+      "success_metrics_ar": "طن مخلفات مستردة؛ قيمة مدخلات بديلة؛ خفض التخلص النهائي.",
+      "module_id": "industrial-development",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "agri-residue-bioeconomy",
+      "name_ar": "اقتصاد حيوي من المخلفات الزراعية",
+      "sector_ar": "الزراعة والصناعة والبيئة",
+      "geographic_scope_ar": "مناطق إنتاج كثيفة للمحاصيل ومخلفاتها",
+      "grant_programme_ids": [
+        "prima-2026",
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "تطوير منتجات ذات قيمة من المخلفات الزراعية مثل الأعلاف والمواد الحيوية والسماد وفق جدوى السوق.",
+      "readiness_requirements_ar": "توصيف الخامات، اختبارات المنتج، مشترون محتملون، تقييم دورة حياة، وتراخيص.",
+      "success_metrics_ar": "طن مخلفات مستخدم؛ منتجات مطورة؛ إيراد سلسلة القيمة؛ خفض الحرق المفتوح.",
+      "module_id": "agriculture-food",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "pharma-bioprocess-research",
+      "name_ar": "البحث التطبيقي في التصنيع الدوائي الحيوي",
+      "sector_ar": "الصحة والصناعة والبحث العلمي",
+      "geographic_scope_ar": "جامعات ومراكز بحث ومصانع دوائية مؤهلة",
+      "grant_programme_ids": [
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "تحالف بحثي لتطوير العمليات الحيوية وضبط الجودة ونقل المعرفة إلى التصنيع المحلي.",
+      "readiness_requirements_ar": "شريك بحثي وصناعي، جاهزية المختبرات، إطار الملكية الفكرية، وموافقات تنظيمية.",
+      "success_metrics_ar": "نماذج أولية؛ بروتوكولات تحقق؛ براءات/معرفة مرخصة؛ انتقال للتصنيع.",
+      "module_id": "strategic-alliances",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "vaccine-cold-chain",
+      "name_ar": "ابتكار سلسلة تبريد ذكية للقاحات",
+      "sector_ar": "الصحة واللوجستيات والتكنولوجيا",
+      "geographic_scope_ar": "مخازن ومرافق صحية تجريبية",
+      "grant_programme_ids": [
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "تطوير حلول مراقبة وتنبؤ بانحرافات الحرارة وتحسين كفاءة سلسلة التبريد وتقليل الفاقد.",
+      "readiness_requirements_ar": "شريك صحي معتمد، متطلبات تنظيمية، بيانات تشغيل، واختبار تقني مضبوط.",
+      "success_metrics_ar": "معدل التلف؛ الالتزام بنطاق الحرارة؛ كفاءة الطاقة؛ دقة التنبيه.",
+      "module_id": "strategic-alliances",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "low-carbon-steel",
+      "name_ar": "مسار بحثي لصناعة الحديد والصلب منخفضة الانبعاثات",
+      "sector_ar": "الصناعة والطاقة والبحث",
+      "geographic_scope_ar": "مصانع وشركاء بحث وتكنولوجيا",
+      "grant_programme_ids": [
+        "horizon-europe-egypt",
+        "iki-large-2026"
+      ],
+      "concept_ar": "اختبار تقنيات خفض الانبعاثات وكفاءة المواد والطاقة في مراحل إنتاج الحديد والصلب.",
+      "readiness_requirements_ar": "بيانات خط أساس، شريك تكنولوجي، تدقيق الانبعاثات، وتحليل تكلفة التحول.",
+      "success_metrics_ar": "كثافة الانبعاثات لكل طن؛ استهلاك الطاقة؛ نسبة الخردة/المواد البديلة.",
+      "module_id": "industrial-development",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "sustainable-textiles",
+      "name_ar": "تحول مستدام في صناعة المنسوجات والملابس",
+      "sector_ar": "الصناعة والمياه والعمالة",
+      "geographic_scope_ar": "مراكز صناعية للغزل والنسيج والملابس",
+      "grant_programme_ids": [
+        "horizon-europe-egypt",
+        "iki-medium-2026"
+      ],
+      "concept_ar": "تطوير عمليات أقل استهلاكاً للمياه والطاقة ومواد أكثر استدامة مع تأهيل العمالة والجودة.",
+      "readiness_requirements_ar": "تدقيق موارد، بيانات سلسلة توريد، معايير مشترين، ومراكز تدريب.",
+      "success_metrics_ar": "مياه وطاقة لكل وحدة؛ نسبة إعادة الاستخدام؛ عمالة مدربة؛ قبول المشترين.",
+      "module_id": "industrial-development",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "automotive-supplier-upgrade",
+      "name_ar": "تطوير موردي مكونات السيارات والتقنيات النظيفة",
+      "sector_ar": "الصناعة والتجارة والمهارات",
+      "geographic_scope_ar": "موردون صناعيون وشركات تجميع ومراكز اختبار",
+      "grant_programme_ids": [
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "رفع قدرات الموردين في الجودة والاختبار والتصميم ومكونات المركبات الكهربائية بالتعاون مع شركاء بحث وصناعة.",
+      "readiness_requirements_ar": "خريطة موردين، فجوات معايير، طلب مشترين، مختبرات، واتفاقات نقل معرفة.",
+      "success_metrics_ar": "موردون مؤهلون؛ مكونات معتمدة؛ عقود توريد؛ قيمة مضافة محلية.",
+      "module_id": "industrial-development",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "green-port-operations",
+      "name_ar": "تشغيل الموانئ بكفاءة طاقة ورصد رقمي",
+      "sector_ar": "الموانئ واللوجستيات والمناخ",
+      "geographic_scope_ar": "ميناء أو محطة محددة بعد دراسة الجدوى",
+      "grant_programme_ids": [
+        "iki-large-2026",
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "تجربة كهربة معدات مختارة وتحسين إدارة الطاقة والانبعاثات وتبادل البيانات التشغيلية بالميناء.",
+      "readiness_requirements_ar": "بيانات استهلاك وانبعاثات، موافقات الميناء، دراسة شبكة، أمن معلومات، وخطة تشغيل.",
+      "success_metrics_ar": "انبعاثات لكل حركة؛ زمن انتظار؛ استهلاك الوقود والطاقة؛ توافر المعدات.",
+      "module_id": "maritime-ports",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "sustainable-fisheries",
+      "name_ar": "سلاسل قيمة مستدامة لمصايد الأسماك",
+      "sector_ar": "الزراعة والغذاء والسواحل",
+      "geographic_scope_ar": "مجتمعات صيد ومناطق إنزال وأسواق مختارة",
+      "grant_programme_ids": [
+        "prima-2026",
+        "gef-sgp-egypt"
+      ],
+      "concept_ar": "تحسين إدارة المصايد والتبريد والتتبع وتقليل الفاقد وتعزيز دخل الصيادين مع حماية المخزون.",
+      "readiness_requirements_ar": "بيانات المصايد، تقييم بيئي، تنظيم المجتمع، وسلاسل شراء وتبريد قابلة للاستمرار.",
+      "success_metrics_ar": "فاقد ما بعد الصيد؛ دخل الصيادين؛ الامتثال؛ مؤشرات حالة المخزون.",
+      "module_id": "maritime-ports",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "community-ecotourism",
+      "name_ar": "السياحة البيئية المجتمعية حول المناطق الطبيعية",
+      "sector_ar": "السياحة والمجتمعات المحلية",
+      "geographic_scope_ar": "مناطق محمية ومجتمعات محيطة بها",
+      "grant_programme_ids": [
+        "gef-sgp-egypt",
+        "iki-medium-2026"
+      ],
+      "concept_ar": "تطوير خدمات سياحة بيئية منخفضة الأثر تقودها المجتمعات وتربط الحماية بالدخل المحلي.",
+      "readiness_requirements_ar": "خطة إدارة الموقع، حدود التحمل البيئي، شراكة مجتمع، معايير خدمة وسلامة.",
+      "success_metrics_ar": "دخل محلي؛ وظائف؛ أثر بيئي؛ نسبة مشتريات محلية؛ رضا الزوار.",
+      "module_id": "tourism",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    },
+    {
+      "id": "ai-public-service-lab",
+      "name_ar": "مختبر الذكاء الاصطناعي للخدمات العامة",
+      "sector_ar": "التحول الرقمي والبحث والتطوير",
+      "geographic_scope_ar": "محافظات وخدمات عامة مختارة بالتعاون مع الجهات المالكة",
+      "grant_programme_ids": [
+        "horizon-europe-egypt"
+      ],
+      "concept_ar": "تجارب بحثية مسؤولة لتحسين الوصول للخدمات وقياس الأداء باستخدام بيانات عامة أو مصرح بها.",
+      "readiness_requirements_ar": "مشكلة خدمة محددة، موافقة مالك البيانات، تقييم أثر وخصوصية، خط أساس، واختبار بشري.",
+      "success_metrics_ar": "زمن إنجاز الخدمة؛ معدل الإتمام؛ جودة المخرجات؛ فجوة الوصول الرقمي.",
+      "module_id": "digital-infrastructure",
+      "national_reference_ids": [
+        "egypt-vision-2030",
+        "national-narrative-second-edition"
+      ],
+      "classification": "pre_feasibility_concept",
+      "budget_estimate": null,
+      "funding_match_status": "candidate_path_not_confirmed",
+      "caveat_ar": "فكرة أولية وليست مشروعاً معتمداً أو دراسة جدوى أو إثبات أهلية للتمويل. يجب استكمال البيانات وخطاب الجهة المالكة ودراسة الجدوى والاشتراطات البيئية والتنظيمية وقواعد المانح."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "task_id": "enip-20261128-0001",
+  "engine_version": "main",
+  "status": "partial",
+  "generated_at": "2026-11-28T18:00:00Z",
+  "summary": "Illustrative result only; not a live ENGINE execution.",
+  "findings": [
+    {
+      "claim": "Cable geography creates an opportunity to sell interconnection and hosting services, but does not itself confer ownership or automatic transit-fee rights.",
+      "evidence_refs": ["https://www.tra.gov.eg/"],
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Telecommunications Regulatory Authority",
+      "url": "https://www.tra.gov.eg/",
+      "source_type": "official"
+    }
+  ],
+  "assumptions": ["No live operator contracts or capacity data were accessed."],
+  "limitations": ["Illustrative sample; replace with an actual ENGINE task result."]
+}

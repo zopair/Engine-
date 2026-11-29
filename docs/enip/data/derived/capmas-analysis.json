@@ -1,0 +1,619 @@
+{
+  "analysis_id": "ENIP-CAPMAS-ECO-CEN-2022-2023-DERIVED-001",
+  "data_classification": "derived_statistical_analysis",
+  "source_dataset_id": "CAPMAS-ECO-CEN-2022-2023-T2-1",
+  "reference_period": "2022/2023",
+  "governorate_count": 27,
+  "economic_activity": {
+    "reported_national_total": 3858049,
+    "top_three_share_pct": 77.9,
+    "top_three_sectors": [
+      {
+        "code": "G",
+        "name_ar": "تجارة الجملة والتجزئة وإصلاح المركبات",
+        "total_establishments": 2097664,
+        "share_pct": 54.37
+      },
+      {
+        "code": "C",
+        "name_ar": "الصناعات التحويلية",
+        "total_establishments": 515802,
+        "share_pct": 13.37
+      },
+      {
+        "code": "S",
+        "name_ar": "الخدمات الأخرى",
+        "total_establishments": 391854,
+        "share_pct": 10.16
+      }
+    ],
+    "sectors": [
+      {
+        "code": "G",
+        "name_ar": "تجارة الجملة والتجزئة وإصلاح المركبات",
+        "total_establishments": 2097664,
+        "share_pct": 54.37,
+        "private_share_pct": 99.89,
+        "public_share_pct": 0.11
+      },
+      {
+        "code": "C",
+        "name_ar": "الصناعات التحويلية",
+        "total_establishments": 515802,
+        "share_pct": 13.37,
+        "private_share_pct": 99.95,
+        "public_share_pct": 0.05
+      },
+      {
+        "code": "S",
+        "name_ar": "الخدمات الأخرى",
+        "total_establishments": 391854,
+        "share_pct": 10.16,
+        "private_share_pct": 99.99,
+        "public_share_pct": 0.01
+      },
+      {
+        "code": "I",
+        "name_ar": "الإقامة وخدمات الطعام",
+        "total_establishments": 183637,
+        "share_pct": 4.76,
+        "private_share_pct": 99.99,
+        "public_share_pct": 0.01
+      },
+      {
+        "code": "Q",
+        "name_ar": "الصحة والعمل الاجتماعي",
+        "total_establishments": 152917,
+        "share_pct": 3.96,
+        "private_share_pct": 100,
+        "public_share_pct": 0
+      },
+      {
+        "code": "A",
+        "name_ar": "الزراعة واستغلال الغابات وصيد الأسماك",
+        "total_establishments": 133027,
+        "share_pct": 3.45,
+        "private_share_pct": 99.98,
+        "public_share_pct": 0.02
+      },
+      {
+        "code": "M",
+        "name_ar": "الأنشطة المهنية والعلمية والتقنية",
+        "total_establishments": 101408,
+        "share_pct": 2.63,
+        "private_share_pct": 100,
+        "public_share_pct": 0
+      },
+      {
+        "code": "H",
+        "name_ar": "النقل والتخزين",
+        "total_establishments": 66940,
+        "share_pct": 1.74,
+        "private_share_pct": 99.92,
+        "public_share_pct": 0.08
+      },
+      {
+        "code": "N",
+        "name_ar": "الخدمات الإدارية وخدمات الدعم",
+        "total_establishments": 60997,
+        "share_pct": 1.58,
+        "private_share_pct": 100,
+        "public_share_pct": 0
+      },
+      {
+        "code": "R",
+        "name_ar": "الفنون والترفيه",
+        "total_establishments": 38338,
+        "share_pct": 0.99,
+        "private_share_pct": 99.77,
+        "public_share_pct": 0.23
+      },
+      {
+        "code": "P",
+        "name_ar": "التعليم",
+        "total_establishments": 35555,
+        "share_pct": 0.92,
+        "private_share_pct": 99.99,
+        "public_share_pct": 0.01
+      },
+      {
+        "code": "F",
+        "name_ar": "التشييد والبناء",
+        "total_establishments": 32497,
+        "share_pct": 0.84,
+        "private_share_pct": 99.23,
+        "public_share_pct": 0.77
+      },
+      {
+        "code": "L",
+        "name_ar": "العقارات والتأجير",
+        "total_establishments": 19724,
+        "share_pct": 0.51,
+        "private_share_pct": 99.94,
+        "public_share_pct": 0.06
+      },
+      {
+        "code": "J",
+        "name_ar": "المعلومات والاتصالات",
+        "total_establishments": 9875,
+        "share_pct": 0.26,
+        "private_share_pct": 99.87,
+        "public_share_pct": 0.13
+      },
+      {
+        "code": "K",
+        "name_ar": "الأنشطة المالية والتأمين",
+        "total_establishments": 8617,
+        "share_pct": 0.22,
+        "private_share_pct": 68.46,
+        "public_share_pct": 31.54
+      },
+      {
+        "code": "E",
+        "name_ar": "إمدادات المياه والصرف الصحي وإدارة النفايات",
+        "total_establishments": 7100,
+        "share_pct": 0.18,
+        "private_share_pct": 99.24,
+        "public_share_pct": 0.76
+      },
+      {
+        "code": "B",
+        "name_ar": "التعدين واستغلال المحاجر",
+        "total_establishments": 1951,
+        "share_pct": 0.05,
+        "private_share_pct": 98.82,
+        "public_share_pct": 1.18
+      },
+      {
+        "code": "D",
+        "name_ar": "الكهرباء والغاز والبخار وتكييف الهواء",
+        "total_establishments": 147,
+        "share_pct": 0,
+        "private_share_pct": 17.01,
+        "public_share_pct": 82.99
+      }
+    ],
+    "source_citation": "CAPMAS, Egyptian Economic Census 2022/2023, Table (1-1), Number of Establishments by Sector and Economic Activity (Egypt), printed pages 58–60.",
+    "rounding_note": "The CAPMAS report states in its methodology section that table totals may not equal the sum of their component rows because of rounding."
+  },
+  "national_average_employees_per_establishment": 3.77,
+  "top_five_establishments": {
+    "rows": [
+      {
+        "id": "cairo",
+        "name_ar": "القاهرة",
+        "value": 484626,
+        "share_pct": 12.56
+      },
+      {
+        "id": "giza",
+        "name_ar": "الجيزة",
+        "value": 379071,
+        "share_pct": 9.83
+      },
+      {
+        "id": "dakahlia",
+        "name_ar": "الدقهلية",
+        "value": 301808,
+        "share_pct": 7.82
+      },
+      {
+        "id": "sharqia",
+        "name_ar": "الشرقية",
+        "value": 284529,
+        "share_pct": 7.37
+      },
+      {
+        "id": "alexandria",
+        "name_ar": "الإسكندرية",
+        "value": 276521,
+        "share_pct": 7.17
+      }
+    ],
+    "share_pct": 44.75
+  },
+  "top_five_employment": {
+    "rows": [
+      {
+        "id": "cairo",
+        "name_ar": "القاهرة",
+        "value": 2643738,
+        "share_pct": 18.2
+      },
+      {
+        "id": "giza",
+        "name_ar": "الجيزة",
+        "value": 1974505,
+        "share_pct": 13.59
+      },
+      {
+        "id": "alexandria",
+        "name_ar": "الإسكندرية",
+        "value": 1259474,
+        "share_pct": 8.67
+      },
+      {
+        "id": "sharqia",
+        "name_ar": "الشرقية",
+        "value": 1029578,
+        "share_pct": 7.09
+      },
+      {
+        "id": "qalyubia",
+        "name_ar": "القليوبية",
+        "value": 857649,
+        "share_pct": 5.9
+      }
+    ],
+    "share_pct": 53.44
+  },
+  "employment_vs_establishment_concentration_gap_pp": 8.69,
+  "top_five_employment_intensity": [
+    {
+      "id": "south-sinai",
+      "name_ar": "جنوب سيناء",
+      "total_establishments": 6497,
+      "employees_end_of_year": 78101,
+      "establishment_share_pct": 0.17,
+      "employment_share_pct": 0.54,
+      "private_share_pct": 98.4,
+      "public_share_pct": 1.6,
+      "employees_per_establishment": 12.02
+    },
+    {
+      "id": "red-sea",
+      "name_ar": "البحر الأحمر",
+      "total_establishments": 20627,
+      "employees_end_of_year": 169300,
+      "establishment_share_pct": 0.53,
+      "employment_share_pct": 1.17,
+      "private_share_pct": 99.5,
+      "public_share_pct": 0.5,
+      "employees_per_establishment": 8.21
+    },
+    {
+      "id": "cairo",
+      "name_ar": "القاهرة",
+      "total_establishments": 484626,
+      "employees_end_of_year": 2643738,
+      "establishment_share_pct": 12.56,
+      "employment_share_pct": 18.2,
+      "private_share_pct": 99.77,
+      "public_share_pct": 0.23,
+      "employees_per_establishment": 5.46
+    },
+    {
+      "id": "giza",
+      "name_ar": "الجيزة",
+      "total_establishments": 379071,
+      "employees_end_of_year": 1974505,
+      "establishment_share_pct": 9.83,
+      "employment_share_pct": 13.59,
+      "private_share_pct": 99.88,
+      "public_share_pct": 0.12,
+      "employees_per_establishment": 5.21
+    },
+    {
+      "id": "suez",
+      "name_ar": "السويس",
+      "total_establishments": 30904,
+      "employees_end_of_year": 147870,
+      "establishment_share_pct": 0.8,
+      "employment_share_pct": 1.02,
+      "private_share_pct": 99.71,
+      "public_share_pct": 0.29,
+      "employees_per_establishment": 4.78
+    }
+  ],
+  "governorate_metrics": [
+    {
+      "id": "cairo",
+      "name_ar": "القاهرة",
+      "total_establishments": 484626,
+      "employees_end_of_year": 2643738,
+      "establishment_share_pct": 12.56,
+      "employment_share_pct": 18.2,
+      "private_share_pct": 99.77,
+      "public_share_pct": 0.23,
+      "employees_per_establishment": 5.46
+    },
+    {
+      "id": "alexandria",
+      "name_ar": "الإسكندرية",
+      "total_establishments": 276521,
+      "employees_end_of_year": 1259474,
+      "establishment_share_pct": 7.17,
+      "employment_share_pct": 8.67,
+      "private_share_pct": 99.84,
+      "public_share_pct": 0.16,
+      "employees_per_establishment": 4.55
+    },
+    {
+      "id": "port-said",
+      "name_ar": "بورسعيد",
+      "total_establishments": 39360,
+      "employees_end_of_year": 178970,
+      "establishment_share_pct": 1.02,
+      "employment_share_pct": 1.23,
+      "private_share_pct": 99.8,
+      "public_share_pct": 0.2,
+      "employees_per_establishment": 4.55
+    },
+    {
+      "id": "suez",
+      "name_ar": "السويس",
+      "total_establishments": 30904,
+      "employees_end_of_year": 147870,
+      "establishment_share_pct": 0.8,
+      "employment_share_pct": 1.02,
+      "private_share_pct": 99.71,
+      "public_share_pct": 0.29,
+      "employees_per_establishment": 4.78
+    },
+    {
+      "id": "damietta",
+      "name_ar": "دمياط",
+      "total_establishments": 129136,
+      "employees_end_of_year": 378995,
+      "establishment_share_pct": 3.35,
+      "employment_share_pct": 2.61,
+      "private_share_pct": 99.92,
+      "public_share_pct": 0.08,
+      "employees_per_establishment": 2.93
+    },
+    {
+      "id": "dakahlia",
+      "name_ar": "الدقهلية",
+      "total_establishments": 301808,
+      "employees_end_of_year": 848836,
+      "establishment_share_pct": 7.82,
+      "employment_share_pct": 5.84,
+      "private_share_pct": 99.92,
+      "public_share_pct": 0.08,
+      "employees_per_establishment": 2.81
+    },
+    {
+      "id": "sharqia",
+      "name_ar": "الشرقية",
+      "total_establishments": 284529,
+      "employees_end_of_year": 1029578,
+      "establishment_share_pct": 7.37,
+      "employment_share_pct": 7.09,
+      "private_share_pct": 99.9,
+      "public_share_pct": 0.1,
+      "employees_per_establishment": 3.62
+    },
+    {
+      "id": "qalyubia",
+      "name_ar": "القليوبية",
+      "total_establishments": 229610,
+      "employees_end_of_year": 857649,
+      "establishment_share_pct": 5.95,
+      "employment_share_pct": 5.9,
+      "private_share_pct": 99.89,
+      "public_share_pct": 0.11,
+      "employees_per_establishment": 3.74
+    },
+    {
+      "id": "kafr-el-sheikh",
+      "name_ar": "كفر الشيخ",
+      "total_establishments": 127239,
+      "employees_end_of_year": 318523,
+      "establishment_share_pct": 3.3,
+      "employment_share_pct": 2.19,
+      "private_share_pct": 99.88,
+      "public_share_pct": 0.12,
+      "employees_per_establishment": 2.5
+    },
+    {
+      "id": "gharbia",
+      "name_ar": "الغربية",
+      "total_establishments": 242979,
+      "employees_end_of_year": 655491,
+      "establishment_share_pct": 6.3,
+      "employment_share_pct": 4.51,
+      "private_share_pct": 99.91,
+      "public_share_pct": 0.09,
+      "employees_per_establishment": 2.7
+    },
+    {
+      "id": "monufia",
+      "name_ar": "المنوفية",
+      "total_establishments": 165737,
+      "employees_end_of_year": 524011,
+      "establishment_share_pct": 4.3,
+      "employment_share_pct": 3.61,
+      "private_share_pct": 99.9,
+      "public_share_pct": 0.1,
+      "employees_per_establishment": 3.16
+    },
+    {
+      "id": "beheira",
+      "name_ar": "البحيرة",
+      "total_establishments": 226094,
+      "employees_end_of_year": 679053,
+      "establishment_share_pct": 5.86,
+      "employment_share_pct": 4.67,
+      "private_share_pct": 99.87,
+      "public_share_pct": 0.13,
+      "employees_per_establishment": 3
+    },
+    {
+      "id": "ismailia",
+      "name_ar": "الإسماعيلية",
+      "total_establishments": 56348,
+      "employees_end_of_year": 204534,
+      "establishment_share_pct": 1.46,
+      "employment_share_pct": 1.41,
+      "private_share_pct": 99.82,
+      "public_share_pct": 0.18,
+      "employees_per_establishment": 3.63
+    },
+    {
+      "id": "giza",
+      "name_ar": "الجيزة",
+      "total_establishments": 379071,
+      "employees_end_of_year": 1974505,
+      "establishment_share_pct": 9.83,
+      "employment_share_pct": 13.59,
+      "private_share_pct": 99.88,
+      "public_share_pct": 0.12,
+      "employees_per_establishment": 5.21
+    },
+    {
+      "id": "beni-suef",
+      "name_ar": "بني سويف",
+      "total_establishments": 98025,
+      "employees_end_of_year": 310843,
+      "establishment_share_pct": 2.54,
+      "employment_share_pct": 2.14,
+      "private_share_pct": 99.81,
+      "public_share_pct": 0.19,
+      "employees_per_establishment": 3.17
+    },
+    {
+      "id": "fayoum",
+      "name_ar": "الفيوم",
+      "total_establishments": 182849,
+      "employees_end_of_year": 473153,
+      "establishment_share_pct": 4.74,
+      "employment_share_pct": 3.26,
+      "private_share_pct": 99.93,
+      "public_share_pct": 0.07,
+      "employees_per_establishment": 2.59
+    },
+    {
+      "id": "minya",
+      "name_ar": "المنيا",
+      "total_establishments": 152341,
+      "employees_end_of_year": 466663,
+      "establishment_share_pct": 3.95,
+      "employment_share_pct": 3.21,
+      "private_share_pct": 99.82,
+      "public_share_pct": 0.18,
+      "employees_per_establishment": 3.06
+    },
+    {
+      "id": "assiut",
+      "name_ar": "أسيوط",
+      "total_establishments": 100748,
+      "employees_end_of_year": 309082,
+      "establishment_share_pct": 2.61,
+      "employment_share_pct": 2.13,
+      "private_share_pct": 99.79,
+      "public_share_pct": 0.21,
+      "employees_per_establishment": 3.07
+    },
+    {
+      "id": "sohag",
+      "name_ar": "سوهاج",
+      "total_establishments": 121112,
+      "employees_end_of_year": 347984,
+      "establishment_share_pct": 3.14,
+      "employment_share_pct": 2.4,
+      "private_share_pct": 99.79,
+      "public_share_pct": 0.21,
+      "employees_per_establishment": 2.87
+    },
+    {
+      "id": "qena",
+      "name_ar": "قنا",
+      "total_establishments": 80691,
+      "employees_end_of_year": 234716,
+      "establishment_share_pct": 2.09,
+      "employment_share_pct": 1.62,
+      "private_share_pct": 99.74,
+      "public_share_pct": 0.26,
+      "employees_per_establishment": 2.91
+    },
+    {
+      "id": "aswan",
+      "name_ar": "أسوان",
+      "total_establishments": 42052,
+      "employees_end_of_year": 155687,
+      "establishment_share_pct": 1.09,
+      "employment_share_pct": 1.07,
+      "private_share_pct": 99.55,
+      "public_share_pct": 0.45,
+      "employees_per_establishment": 3.7
+    },
+    {
+      "id": "luxor",
+      "name_ar": "الأقصر",
+      "total_establishments": 42461,
+      "employees_end_of_year": 150838,
+      "establishment_share_pct": 1.1,
+      "employment_share_pct": 1.04,
+      "private_share_pct": 99.81,
+      "public_share_pct": 0.19,
+      "employees_per_establishment": 3.55
+    },
+    {
+      "id": "red-sea",
+      "name_ar": "البحر الأحمر",
+      "total_establishments": 20627,
+      "employees_end_of_year": 169300,
+      "establishment_share_pct": 0.53,
+      "employment_share_pct": 1.17,
+      "private_share_pct": 99.5,
+      "public_share_pct": 0.5,
+      "employees_per_establishment": 8.21
+    },
+    {
+      "id": "new-valley",
+      "name_ar": "الوادي الجديد",
+      "total_establishments": 8685,
+      "employees_end_of_year": 24504,
+      "establishment_share_pct": 0.23,
+      "employment_share_pct": 0.17,
+      "private_share_pct": 99.4,
+      "public_share_pct": 0.6,
+      "employees_per_establishment": 2.82
+    },
+    {
+      "id": "matrouh",
+      "name_ar": "مطروح",
+      "total_establishments": 20155,
+      "employees_end_of_year": 81173,
+      "establishment_share_pct": 0.52,
+      "employment_share_pct": 0.56,
+      "private_share_pct": 99.69,
+      "public_share_pct": 0.31,
+      "employees_per_establishment": 4.03
+    },
+    {
+      "id": "north-sinai",
+      "name_ar": "شمال سيناء",
+      "total_establishments": 7842,
+      "employees_end_of_year": 25968,
+      "establishment_share_pct": 0.2,
+      "employment_share_pct": 0.18,
+      "private_share_pct": 99.34,
+      "public_share_pct": 0.66,
+      "employees_per_establishment": 3.31
+    },
+    {
+      "id": "south-sinai",
+      "name_ar": "جنوب سيناء",
+      "total_establishments": 6497,
+      "employees_end_of_year": 78101,
+      "establishment_share_pct": 0.17,
+      "employment_share_pct": 0.54,
+      "private_share_pct": 98.4,
+      "public_share_pct": 1.6,
+      "employees_per_establishment": 12.02
+    }
+  ],
+  "metric_definitions": {
+    "employees_per_establishment": "employees_end_of_year / total_establishments",
+    "private_share_pct": "private_establishments / total_establishments * 100",
+    "employment_share_pct": "employees_end_of_year / reported_national_employees * 100"
+  },
+  "interpretation_limits": "Descriptive ratios only, not productivity or causal impact. Year-end employees refer to employees in establishments covered by the census, not total national employment. Census coverage excludes some activity from movable locations. National reconciliation differences are preserved from the source.",
+  "source": {
+    "publisher": "Central Agency for Public Mobilization and Statistics (CAPMAS)",
+    "reference_id": "DDI-EGY-CAPMAS-ECOCEN-2023-V01",
+    "citation": "CAPMAS, Egyptian Economic Census 2022/2023, Tables (2-1) and (2-14), printed pages 351 and 366.",
+    "report_url": "https://censusinfo.capmas.gov.eg/Metadata-ar-v4.2/index.php/catalog/1948/download/7077"
+  }
+}
